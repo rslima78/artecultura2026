@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semana de Arte e Cultura 2026 – Colégio Maria Anita</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Site oficial da Semana de Arte e Cultura 2026 do Colégio Estadual Professora Maria Anita. Tema: Máquina do Tempo. De 10 a 14 de agosto de 2026." />
+    <meta name="author" content="Colégio Estadual Professora Maria Anita" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Semana de Arte e Cultura 2026 – Maria Anita" />
+    <meta property="og:description"
+        content="Explore o circuito temporal de arte, teatro, dança, canto, feira de ciências e esportes na Semana de Arte 2026." />
+    <meta property="og:image" content="logo oficial transparente.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo oficial.png" />
+
+    <!-- Google Fonts & Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#121416",
+                        "surface-base": "#1a1c1e",
+                        "surface-card": "#232629",
+                        "surface-bright": "#2d3135",
+                        primary: "#00F2FF",      /* Flux Cyan */
+                        secondary: "#FF9900",    /* Circuit Orange */
+                        tertiary: "#FF3131",     /* Temporal Red */
+                        success: "#00FF66",      /* Time display Green */
+                        "on-surface": "#e2e2e5",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    fontFamily: {
+                        headline: ["Anybody", "sans-serif"],
+                        body: ["Hanken Grotesk", "sans-serif"],
+                        digital: ["Space Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Retro-Futuristic CSS -->
+    <style>
+        /* Base Reset & Custom styles */
+        body {
+            background-color: #121416;
+            color: #e2e2e5;
+            overflow-x: hidden;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+
+        /* CRT Screen Scanline Overlay */
+        .scanline-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom,
+                    rgba(18, 20, 22, 0) 50%,
+                    rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg,
+                    rgba(255, 0, 0, 0.02),
+                    rgba(0, 255, 0, 0.005),
+                    rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.85;
+        }
+
+        /* Subtle moving beam animation */
+        @keyframes scanline-move {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .scanline-beam {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: rgba(0, 242, 255, 0.05);
+            animation: scanline-move 10s linear infinite;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* Perspective Neon Grid (Synthwave style for header/hero) */
+        .neon-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 242, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 242, 255, 0.07) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Glow effects */
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        .glow-cyan-text {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.8);
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.35);
+        }
+
+        .glow-orange-text {
+            text-shadow: 0 0 10px rgba(255, 153, 0, 0.8);
+        }
+
+        .glow-red-text {
+            text-shadow: 0 0 10px rgba(255, 49, 49, 0.8);
+        }
+
+        .glow-green-text {
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.8);
+        }
+
+        /* DeLorean Time Circuit Panel styling */
+        .time-circuit-panel {
+            background: #0d0f11;
+            border: 4px solid #373c41;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 10px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Circuit separator line */
+        .circuit-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00F2FF, transparent);
+            box-shadow: 0 0 10px #00F2FF;
+        }
+
+        .circuit-line-orange {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FF9900, transparent);
+            box-shadow: 0 0 10px #FF9900;
+        }
+
+        /* DeLorean 45-degree angle cuts */
+        .flux-cut {
+            clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+        }
+
+        .dog-ear-cut {
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        /* Custom scrollbar for retro terminal feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121416;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d3135;
+            border: 1px solid #00F2FF;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F2FF;
+            box-shadow: 0 0 8px #00F2FF;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-primary/20 selection:text-primary">
+    <!-- Retro Overlays -->
+    <div class="scanline-overlay"></div>
+    <div class="scanline-beam"></div>
+
+    <!-- Main Navigation Header -->
+    <header
+        class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-xl border-b border-primary/40 shadow-[0_1px_20px_rgba(0,242,255,0.15)]">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#/" class="flex items-center gap-3 group">
+                <img id="nav-logo" src="logo oficial.png" alt="Logo Maria Anita"
+                    class="h-10 w-10 object-contain border border-primary/30 p-0.5 bg-background group-hover:border-primary transition-all duration-300" />
+                <div class="hidden sm:block">
+                    <span
+                        class="block font-headline font-black italic tracking-wider text-primary text-sm md:text-base leading-none group-hover:glow-cyan-text transition-all duration-300">MARIA
+                        ANITA 2026</span>
+                    <span
+                        class="block font-digital text-[10px] text-secondary tracking-widest leading-none mt-0.5">CIRC.
+                        TEMPORAL</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-6 font-digital text-sm">
+                <a href="#/"
+                    class="nav-link text-primary font-bold hover:text-primary transition-colors tracking-tight">/HOME</a>
+                <a href="#/sobre"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/SOBRE</a>
+                <a href="#/regulamento"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/REGULAMENTO</a>
+                <a href="#/categorias"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/CATEGORIAS</a>
+                <a href="#/cronograma"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/CRONOGRAMA</a>
+                <a href="#/galeria"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/GALERIA</a>
+                <a href="#/contato"
+                    class="nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight">/CONTATO</a>
+            </nav>
+
+            <!-- Status Indicator Panel -->
+            <div class="flex items-center gap-4">
+                <div
+                    class="hidden md:flex items-center gap-2 border border-secondary/30 bg-secondary/5 px-3 py-1 font-digital text-xs text-secondary rounded">
+                    <span class="animate-ping h-2.5 w-2.5 rounded-full bg-secondary inline-block"></span>
+                    <span>FLUX: 1.21GW</span>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                    class="lg:hidden p-1 border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
+                    aria-label="Menu principal">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden border-t border-primary/20 bg-background/95 backdrop-blur-xl px-4 py-4 space-y-3 font-digital text-sm">
+            <a href="#/"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-primary font-bold">/HOME</a>
+            <a href="#/sobre"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant">/SOBRE</a>
+            <a href="#/regulamento"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant">/REGULAMENTO</a>
+            <a href="#/categorias"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant">/CATEGORIAS</a>
+            <a href="#/cronograma"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant">/CRONOGRAMA</a>
+            <a href="#/galeria"
+                class="mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant">/GALERIA</a>
+            <a href="#/contato" class="mobile-nav-link block py-2 text-on-surface-variant">/CONTATO</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="pt-16 min-h-[calc(100vh-4rem)] flex flex-col">
+
+        <!-- ============================================== -->
+        <!-- PAGE 1: HOME                                   -->
+        <!-- ============================================== -->
+        <section id="page-home"
+            class="page-section hidden flex-grow relative overflow-hidden flex flex-col justify-center">
+            <!-- Background Image Grid (populated by JS: 21 pictures) -->
+            <div id="home-bg-grid" class="absolute inset-0 grid grid-cols-3 sm:grid-cols-7 gap-0.5 z-0"></div>
+
+            <!-- Lighter Gradient Overlays so background photos are highly visible -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background z-10 pointer-events-none">
+            </div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#121416_90%)] z-10 pointer-events-none">
+            </div>
+
+            <!-- Hero Content (pointer-events-none so hover falls through to background grid) -->
+            <div
+                class="relative z-20 py-12 md:py-16 max-w-5xl mx-auto px-4 text-center flex-grow flex flex-col justify-center pointer-events-none">
+
+                <!-- New Big Transparent Logo replacing old title, subtitle, badge and smaller logo -->
+                <div class="flex justify-center mb-10 pointer-events-auto">
+                    <img src="logo oficial transparente.png" alt="Semana de Arte e Cultura 2026 – Máquina do Tempo"
+                        class="max-h-64 md:max-h-80 w-auto object-contain filter drop-shadow-[0_0_20px_rgba(0,242,255,0.65)] hover:drop-shadow-[0_0_30px_rgba(0,242,255,0.85)] hover:scale-[1.03] duration-300 cursor-pointer" />
+                </div>
+
+                <!-- DELOREAN TIME CIRCUIT SYSTEM (pointer-events-none so hover passes through) -->
+                <div
+                    class="max-w-4xl mx-auto time-circuit-panel p-4 md:p-6 mb-10 rounded border-2 border-primary/50 glow-cyan">
+                    <!-- Top header -->
+                    <div
+                        class="text-center font-digital text-[10px] text-slate-500 uppercase tracking-widest mb-4 flex justify-between items-center px-2">
+                        <span>SISTEMA DE CONTROLE TEMPORAL</span>
+                        <span class="text-primary font-bold">STATUS: PRONTO</span>
+                    </div>
+
+                    <!-- Circuit blocks -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                        <!-- Destination Time -->
+                        <div class="border-2 border-slate-700 bg-black/80 p-3 rounded text-center">
+                            <div class="font-digital text-[10px] text-tertiary font-bold tracking-widest mb-1">DATA DE
+                                DESTINO (INÍCIO)</div>
+                            <div class="grid grid-cols-3 gap-1 text-tertiary font-digital font-bold text-lg md:text-xl">
+                                <div class="bg-slate-900/90 py-1 border border-slate-800 rounded">AGO</div>
+                                <div class="bg-slate-900/90 py-1 border border-slate-800 rounded">10</div>
+                                <div class="bg-slate-900/90 py-1 border border-slate-800 rounded">2026</div>
+                            </div>
+                            <div class="font-digital text-xs text-tertiary mt-1.5 glow-red-text">TIME: 08:00 AM</div>
+                        </div>
+
+                        <!-- Present Time -->
+                        <div class="border-2 border-slate-700 bg-black/80 p-3 rounded text-center">
+                            <div class="font-digital text-[10px] text-secondary font-bold tracking-widest mb-1">
+                                COORDENADAS DO PRESENTE</div>
+                            <div
+                                class="grid grid-cols-3 gap-1 text-secondary font-digital font-bold text-lg md:text-xl">
+                                <div id="present-month" class="bg-slate-900/90 py-1 border border-slate-800 rounded">---
+                                </div>
+                                <div id="present-day" class="bg-slate-900/90 py-1 border border-slate-800 rounded">--
+                                </div>
+                                <div id="present-year" class="bg-slate-900/90 py-1 border border-slate-800 rounded">----
+                                </div>
+                            </div>
+                            <div id="present-time" class="font-digital text-xs text-secondary mt-1.5 glow-orange-text">
+                                TIME: --:--:--</div>
+                        </div>
+
+                        <!-- Countdown (Time Remaining) -->
+                        <div class="border-2 border-slate-700 bg-black/80 p-3 rounded text-center">
+                            <div id="countdown-label"
+                                class="font-digital text-[10px] text-success font-bold tracking-widest mb-1">CONTAGEM
+                                REGRESSIVA</div>
+                            <div class="grid grid-cols-4 gap-1 text-success font-digital font-bold text-lg md:text-xl">
+                                <div class="relative bg-slate-900/90 py-1 border border-slate-800 rounded">
+                                    <span id="countdown-days">00</span>
+                                    <span
+                                        class="absolute bottom-0 left-0 right-0 text-[7px] text-slate-500 leading-none">DIAS</span>
+                                </div>
+                                <div class="relative bg-slate-900/90 py-1 border border-slate-800 rounded">
+                                    <span id="countdown-hours">00</span>
+                                    <span
+                                        class="absolute bottom-0 left-0 right-0 text-[7px] text-slate-500 leading-none">HORAS</span>
+                                </div>
+                                <div class="relative bg-slate-900/90 py-1 border border-slate-800 rounded">
+                                    <span id="countdown-minutes">00</span>
+                                    <span
+                                        class="absolute bottom-0 left-0 right-0 text-[7px] text-slate-500 leading-none">MINS</span>
+                                </div>
+                                <div class="relative bg-slate-900/90 py-1 border border-slate-800 rounded">
+                                    <span id="countdown-seconds">00</span>
+                                    <span
+                                        class="absolute bottom-0 left-0 right-0 text-[7px] text-slate-500 leading-none">SEGS</span>
+                                </div>
+                            </div>
+                            <div id="countdown-status" class="font-digital text-xs text-success mt-1.5 glow-green-text">
+                                PORTAL FECHADO</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Call To Actions (pointer-events-auto to make buttons clickable) -->
+                <div class="flex flex-col sm:flex-row justify-center gap-6 pointer-events-auto">
+                    <a href="#/regulamento"
+                        class="px-8 py-4 bg-primary text-black font-headline font-black italic uppercase text-center tracking-tight border-2 border-primary hover:shadow-[0_0_25px_#00F2FF] hover:scale-105 active:scale-95 duration-200 dog-ear-cut">
+                        LER REGULAMENTO
+                    </a>
+                    <a href="#/categorias"
+                        class="px-8 py-4 bg-transparent text-primary font-headline font-black italic uppercase text-center tracking-tight border-2 border-primary hover:bg-primary/10 hover:scale-105 active:scale-95 duration-200 dog-ear-cut">
+                        VER MODALIDADES
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 2: SOBRE                                  -->
+        <!-- ============================================== -->
+        <section id="page-sobre" class="page-section hidden flex-grow py-16 max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">Sobre o Evento
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Text Intro -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-lg text-primary font-bold italic tracking-tight">
+                        Prepare seu Capacitor de Fluxo! De 10 a 14 de agosto de 2026, o Colégio Estadual Professora
+                        Maria Anita promove uma viagem temporal extraordinária.
+                    </p>
+                    <p class="text-on-surface-variant leading-relaxed">
+                        A Semana de Arte e Cultura 2026 adota o tema geral <strong>"Máquina do Tempo"</strong>,
+                        desafiando os alunos do Ensino Médio a mergulharem na história moderna. O projeto visa estimular
+                        a criatividade artística, a pesquisa científica integrada e a cooperação estudantil através da
+                        reconstituição imersiva de décadas fundamentais do desenvolvimento humano.
+                    </p>
+
+                    <div class="p-5 border border-primary/20 bg-surface-base/80 rounded relative">
+                        <div class="absolute -top-1 -left-1 w-3.5 h-3.5 border-t-2 border-l-2 border-primary"></div>
+                        <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 border-b-2 border-r-2 border-primary"></div>
+
+                        <h3 class="font-headline font-bold text-primary italic mb-3 text-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">tips_and_updates</span>
+                            Diretriz Pedagógica
+                        </h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Mais do que uma competição, a Semana de Arte funciona como um acelerador pedagógico. Cada
+                            turma investiga o cotidiano, a ciência, a moda e os costumes da década atribuída, recriando
+                            cenários históricos fiéis de forma integrada, estimulando a oratória e o pensamento crítico
+                            com propostas reais de inovação comunitária na Feira de Ciências.
+                        </p>
+                    </div>
+
+                    <h3 class="font-headline font-bold text-on-surface text-xl uppercase mt-8 mb-4">Objetivos Centrais
+                    </h3>
+                    <ul class="space-y-3 text-on-surface-variant text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-primary text-base mt-0.5">done</span>
+                            <span><strong>Resgate e Fidelidade Histórica:</strong> Estimular os alunos a pesquisarem
+                                fatos, design, moda e comportamento reais do século XX e perspectivas do futuro.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-primary text-base mt-0.5">done</span>
+                            <span><strong>Desenvolvimento Científico Local:</strong> Desenvolver projetos com
+                                aplicabilidade direta e de baixo custo que resolvam problemas urbanos, ambientais e
+                                sociais na comunidade local.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-primary text-base mt-0.5">done</span>
+                            <span><strong>Trabalho em Equipe e Liderança:</strong> Garantir a inclusão e a colaboração
+                                de todos os discentes, com responsabilidade gerida pelos líderes de sala.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sorting Decades Panel -->
+                <div class="lg:col-span-5 border border-secondary/30 bg-surface-card p-6 rounded relative">
+                    <div
+                        class="absolute top-0 right-0 px-3 py-1 bg-secondary text-black font-digital text-[10px] uppercase font-bold tracking-widest">
+                        SORT_LOG: DESTINOS
+                    </div>
+
+                    <h2 class="font-headline font-bold italic text-xl text-secondary mb-6 uppercase tracking-tight">
+                        Coordenadas por Turma</h2>
+
+                    <div class="space-y-3 font-digital text-sm">
+
+                        <!-- 9C -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">9º ANO C</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 30</span>
+                        </div>
+
+                        <!-- 9D -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">9º ANO D</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 40</span>
+                        </div>
+
+                        <!-- 3C -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">3º ANO C</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 50</span>
+                        </div>
+
+                        <!-- 3B -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">3º ANO B</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 60</span>
+                        </div>
+
+                        <!-- 2B -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">2º ANO B</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 70</span>
+                        </div>
+
+                        <!-- 1A & 1B -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">1º ANO A & 1º B</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-primary font-bold text-right">ANOS 80</span>
+                        </div>
+
+                        <!-- 1C -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">1º ANO C</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 90</span>
+                        </div>
+
+                        <!-- 3A -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">3º ANO A</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 2000</span>
+                        </div>
+
+                        <!-- 2A -->
+                        <div class="flex items-center justify-between border-b border-surface-bright pb-2.5">
+                            <span class="text-on-surface">2º ANO A</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-secondary font-bold text-right">ANOS 10</span>
+                        </div>
+
+                        <!-- 1D -->
+                        <div class="flex items-center justify-between pb-1">
+                            <span class="text-on-surface">1º ANO D</span>
+                            <span class="text-slate-400">➡️</span>
+                            <span class="text-tertiary font-bold text-right">FUTURO</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 3: REGULAMENTO                            -->
+        <!-- ============================================== -->
+        <section id="page-regulamento" class="page-section hidden flex-grow py-16 max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+                <div class="flex items-center gap-4">
+                    <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                    <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">
+                        Regulamento Oficial</h1>
+                </div>
+                <div
+                    class="font-digital text-xs text-slate-500 uppercase border border-slate-700 bg-black/40 px-3 py-1.5 rounded">
+                    Código Doc: CE-MA-REG-2026
+                </div>
+            </div>
+
+            <!-- Grid container for Sidebar navigation and Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Navigation Sidebar -->
+                <aside
+                    class="lg:col-span-4 bg-surface-card border border-primary/20 p-4 rounded space-y-2 sticky top-20 z-10">
+                    <div class="font-digital text-[10px] text-primary font-bold tracking-widest px-2 mb-3">SEÇÕES DO
+                        REGULAMENTO</div>
+                    <button
+                        class="reg-tab-btn active w-full text-left py-2 px-3 bg-primary/10 border-l-4 border-primary text-primary font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-salas">
+                        1. Salas Temáticas
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-desfile">
+                        2. Desfile das Décadas
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-mostra">
+                        3. Mostra de Dança e Canto
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-teatro">
+                        4. Mostra de Teatro
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-feira">
+                        5. Feira de Ciências
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-geral">
+                        6. Normas Gerais
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-pontos">
+                        7. Sistema de Pontuação
+                    </button>
+                </aside>
+
+                <!-- Regulation Text Content -->
+                <div
+                    class="lg:col-span-8 bg-surface-card border border-slate-800 p-6 md:p-8 rounded max-h-[80vh] overflow-y-auto">
+
+                    <!-- Section 1: Salas Tematicas -->
+                    <div id="reg-salas" class="reg-content space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            1. Salas Temáticas – Túnel do Tempo</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.1. Preparação e Decoração:</strong> Vocês podem começar a decorar as salas de aula na segunda-feira antes do evento. Nesse dia, não haverá aulas normais nos períodos da tarde e da noite para que todos possam se dedicar apenas ao projeto.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.2. Prazos e Horários:</strong> Tudo precisa estar pronto até as 10:00h da manhã de terça-feira, quando começam as visitas. Às 10:30h, os jurados vão passar para avaliar as salas, que já devem estar arrumadas. Atrasar a entrega vai tirar pontos da turma!
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.3. Jurados e Fiscais:</strong> Os jurados serão professores, funcionários e profissionais da secretaria, e todos estarão usando um crachá de "JURADO". Eles vão avaliar as salas de forma independente. Cada turma precisa escolher um aluno para ser o fiscal, controlando a entrada das pessoas e a fila.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.4. Urnas e Votação:</strong> Cada sala deve preparar uma caixa de sapato decorada para receber os votos do jurado. Antes de começar, a Direção da escola vai conferir se a caixa está bem fechada e lacrada. Vocês devem colocar a caixa em uma mesa visível onde o fiscal da turma vai controlar a votação. A urna só será aberta pela Direção ao final do evento.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.5. O que a sala deve ter:</strong> Para a sala ficar bem legal e histórica, tentem incluir os seguintes itens da década que sua turma sorteou:
+                        </p>
+                        <ul class="list-disc list-inside text-sm text-on-surface-variant pl-4 space-y-2">
+                            <li>Linhas do tempo mostrando os principais fatos políticos, científicos, econômicos e sociais da época.</li>
+                            <li>Fotos, cartazes e biografias de artistas, líderes políticos e personalidades marcantes.</li>
+                            <li>Som ou vídeos da época (como trechos de comerciais, programas de TV antigos ou discursos famosos).</li>
+                            <li>Decoração inspirada nas cores, formas e no estilo visual daquela década (ex: a psicodelia dos anos 60 ou o neon dos anos 80).</li>
+                            <li>Objetos reais ou réplicas da época (como discos de vinil, roupas antigas, vitrolas e fitas cassete).</li>
+                            <li>Maquetes ou espaços recriados em tamanho real (ex: uma lanchonete dos anos 50 ou uma pista de dança dos anos 70).</li>
+                        </ul>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>1.6. Trabalho em Equipe, Som e Segurança:</strong> Esperamos que toda a turma ajude no planejamento e na montagem da sala. É obrigatório ter alunos de plantão na sala (fantasiados ou com o uniforme do evento) para explicar a história da década para os visitantes e jurados. Mantenham o som em um volume moderado para não atrapalhar as salas vizinhas. E atenção: é proibido usar qualquer coisa perigosa ou inflamável (como velas, fiação exposta ou objetos cortantes sem proteção).
+                        </p>
+
+                        <!-- Evaluation Table -->
+                        <div class="mt-6">
+                            <h3 class="font-headline font-bold text-xs text-secondary mb-3 uppercase tracking-wider">
+                                Tabela de Critérios de Avaliação (Máx 100 Pts)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">CRITÉRIO DE AVALIAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-32">PONTUAÇÃO MÁXIMA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Ambientação e Decoração</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Caracterização dos Estudantes</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Cultura e Contexto Histórico</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Ciência e Tecnologia da Época</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Interação com Visitantes</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Criatividade e Originalidade</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Desfile das Decadas -->
+                    <div id="reg-desfile" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            2. Desfile das Décadas</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>2.1. O que é o Desfile:</strong> O objetivo é mostrar para toda a escola as roupas, a moda, os costumes e os comportamentos da década que sua turma escolheu.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>2.2. Como vai funcionar:</strong> O desfile deve ter pelo menos 1 aluno na passarela (limite máximo de quatro).  É obrigatório ter um narrador para explicar ao público, enquanto o desfile acontece, os detalhes das roupas, o estilo e as curiosidades da época.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>2.3. Roupas e Música:</strong> Vocês podem usar roupas do dia a dia, de trabalho, trajes de festa ou roupas típicas da década. Não usem vestimentas ofensivas ou inadequadas para o ambiente escolar. A trilha sonora do desfile também deve ser com músicas daquela época.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>2.4. Regra para a Turma do Futuro (1º Ano D):</strong> Como a turma de vocês ficou com o futuro, o desfile deve focar em moda futurista. Usem a criatividade com materiais reciclados, ideias de tecnologia para vestir (como luzes ou circuitos), inteligência artificial e inovações.
+                        </p>
+
+                        <!-- Evaluation Table -->
+                        <div class="mt-6">
+                            <h3 class="font-headline font-bold text-xs text-secondary mb-3 uppercase tracking-wider">
+                                Tabela de Critérios de Avaliação (Desfile – Máx 100 Pts)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">CRITÉRIO DE AVALIAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-32">PONTUAÇÃO MÁXIMA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Fidelidade Histórica</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                25 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Criatividade dos Figurinos</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Apresentação e Postura</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Narração e Contextualização Histórica</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Organização do Desfile</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Impacto Visual</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Dança e Canto -->
+                    <div id="reg-mostra" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            3. Mostra de Dança e Canto</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>3.1. Como participar:</strong> Cada turma deve apresentar uma música ou coreografia da sua década sorteada. A apresentação pode ser de Canto (individual, em dupla ou em grupo/coral) ou de Dança (individual ou com coreografia em grupo).
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>3.2. Edição e Mixagem de Som:</strong> Vocês podem fazer um remix ou colagem de músicas da época. A única regra é que a música principal deve tocar por mais tempo do que as outras músicas menores que vocês misturarem. Tudo deve combinar com o estilo musical daquela década.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>3.3. Inscrições e Prazos:</strong> Entreguem a ficha de inscrição para a coordenadora até o dia <strong>27/07</strong>. A turma pode inscrever mais de uma apresentação na mesma categoria, mas apenas a que tiver a maior nota vai somar pontos na classificação geral.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>3.4. Tempo e Avaliação:</strong> As apresentações devem durar entre 3 e 8 minutos. Os jurados (professores e convidados especialistas) vão avaliar e colocar as notas em uma urna fechada logo após a performance.
+                        </p>
+
+                        <!-- Evaluation Table -->
+                        <div class="mt-6">
+                            <h3 class="font-headline font-bold text-xs text-secondary mb-3 uppercase tracking-wider">
+                                Tabela de Critérios de Avaliação (Dança & Canto – Máx 100 Pts)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">CRITÉRIO DE AVALIAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-32">PONTUAÇÃO MÁXIMA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Adequação à Década</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                25 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Qualidade Artística (Técnica/Sincronia)</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Criatividade e Arranjos</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Figurino e Caracterização</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Organização do Grupo (Entrada/Saída)</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Presença de Palco e Domínio Cênico</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Teatro -->
+                    <div id="reg-teatro" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            4. Mostra de Teatro</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>4.1. A Peça de Teatro:</strong> Cada sala deve encenar uma peça baseada em um livro, filme ou programa de TV da sua década. Vale fazer uma adaptação fiel, criar uma versão divertida (releitura), resumir a história ou juntar vários momentos marcantes da época. A turma do futuro (1º Ano D) deve apresentar uma história de ficção científica.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>4.2. Quem pode atuar:</strong> Alunos de outras salas podem ajudar como figurantes ou papéis menores (elenco de apoio). Porém, os personagens principais da história devem ser obrigatoriamente da própria turma que está apresentando a peça.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>4.3. Inscrições e Avaliação:</strong> O prazo máximo para entregar a inscrição e o resumo (sinopse) da peça de teatro é o dia <strong>27/07</strong>. A avaliação será feita por professores e jurados convidados, que vão depositar as notas em uma urna logo após o fim da apresentação.
+                        </p>
+
+                        <!-- Evaluation Table -->
+                        <div class="mt-6">
+                            <h3 class="font-headline font-bold text-xs text-secondary mb-3 uppercase tracking-wider">
+                                Tabela de Critérios de Avaliação (Teatro – Máx 100 Pts)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">CRITÉRIO DE AVALIAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-32">PONTUAÇÃO MÁXIMA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Interpretação e Atuação</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                25 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Fidelidade à Obra ou Época</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Roteiro, Adaptação e Ritmo</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Figurino, Cenário e Adereços</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Criatividade e Efeitos Cênicos</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Organização do Grupo (Conduta/Tempo)</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Feira de Ciencias -->
+                    <div id="reg-feira" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            5. Feira de Ciências</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.1. Tema da Feira:</strong> O tema deste ano é "Projetos para o futuro da minha comunidade". O objetivo é que vocês identifiquem um problema real do bairro ou cidade e criem uma solução prática usando ciência e inovação.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.2. O Stand:</strong> Cada turma terá direito a um espaço (stand) com mesa e painel. No stand, vocês devem mostrar com clareza qual é o problema escolhido, quais as suas causas e consequências, e como a solução criada por vocês funciona cientificamente.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.3. O que vocês podem usar:</strong> Sintam-se livres para usar cartazes, maquetes, protótipos, experimentos ao vivo, telas com simulações digitais, vídeos ou até pequenas cenas de teatro explicativas.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.4. Pesquisa e Temas:</strong> O projeto deve ser baseado em pesquisas reais na comunidade, como entrevistas com moradores ou questionários. Os temas recomendados são sustentabilidade, saúde, educação, transporte, segurança, empregos ou preservação histórica local.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.5. Horários e Apresentação:</strong> Os stands devem estar montados e decorados até as <strong>10:00h</strong> da manhã de quinta-feira. Durante a feira, pelo menos 2 alunos devem ficar no stand para explicar o projeto aos visitantes e jurados.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>5.6. Organização e Segurança:</strong> Qualquer experimento que envolva fogo, eletricidade, substâncias químicas ou objetos cortantes deve ser aprovado antes, por escrito, pelo professor orientador. Não mexam com materiais perigosos sem um adulto por perto. Lembrem-se também de manter a limpeza ao redor do stand.
+                        </p>
+
+                        <!-- Evaluation Table -->
+                        <div class="mt-6">
+                            <h3 class="font-headline font-bold text-xs text-secondary mb-3 uppercase tracking-wider">
+                                Tabela de Critérios de Avaliação (Ciências – Máx 100 Pts)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">CRITÉRIO DE AVALIAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-32">PONTUAÇÃO MÁXIMA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Relevância do Problema Local</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Fundamentação Científica e Rigor</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Viabilidade da Solução</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                20 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Impacto e Benefícios Sociais/Ambientais</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Criatividade e Inovação de Recursos</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                15 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 font-semibold text-on-surface">
+                                                Apresentação Oral (Clareza/Postura)</td>
+                                            <td
+                                                class="p-3 border border-slate-700 text-center font-digital text-secondary">
+                                                10 pontos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="text-xs text-primary italic leading-relaxed mt-4">
+                            💡 <strong>Pontos Extra:</strong> Os jurados darão pontos extras para projetos que forem baratos, simples de aplicar na prática, rápidos de resolver e amigos do meio ambiente.
+                        </p>
+                    </div>
+
+                    <!-- Section 6: Normas Gerais -->
+                    <div id="reg-geral" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            6. Normas Gerais do Evento</h2>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.1. Participação e Frequência:</strong> Para ter direito aos dois pontos o estudante deve participar ativamente de pelo menos 4 atividades. Os líderes de turma vão preencher a lista de presença diária para confirmar quem está ajudando.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.2. Pontualidade:</strong> Fiquem atentos aos horários! Atrasar as atividades sem justificativa fará a turma perder pontos na competição.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.3. Comportamento e Respeito:</strong> Atitudes graves (como brigas, agressões verbais, vandalismo ou desrespeito a colegas, funcionários e jurados) vão causar a <strong>desclassificação imediata do estudante ou do grupo</strong>. Isso significa perder todos os pontos e o direito a prêmios.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.4. Segurança e Cuidados com a Escola:</strong> Não usem materiais perigosos (que possam causar cortes, quedas, queimaduras ou problemas elétricos) sem a autorização e a presença de um orientador. Cuidem bem das salas e dos equipamentos da escola; cada turma é responsável por manter tudo inteiro.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.5. Decisão dos Jurados:</strong> As notas dos jurados são definitivas e não podem ser contestadas. A classificação será feita somando todos os pontos do primeiro ao último colocado.
+                        </p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.6. O que acontece se empatar?</strong> Se duas ou mais turmas terminarem com a mesma pontuação, o desempate seguirá esta ordem de importância:
+                        </p>
+                        <ol class="list-decimal list-inside text-sm text-on-surface-variant pl-4 space-y-2">
+                            <li>Quem tiver a maior nota na <strong>Sala Temática</strong>;</li>
+                            <li>Quem tiver a maior nota na <strong>Feira de Ciências</strong>;</li>
+                            <li>Quem tiver a maior nota no <strong>Teatro</strong>;</li>
+                            <li>Decisão final da comissão organizadora da escola.</li>
+                        </ol>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            <strong>6.7. Prêmio para os Campeões:</strong> A turma que conseguir a maior pontuação geral será a Grande Campeã da Semana de Arte e Cultura 2026 e ganhará um <strong>passeio cultural/recreativo totalmente pago</strong> pela escola para todos os alunos que participaram de verdade.
+                        </p>
+                    </div>
+
+                    <!-- Section 7: Sistema de Pontuacao -->
+                    <div id="reg-pontos" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            7. Sistema de Pontuação</h2>
+
+                        <div class="p-5 border border-secondary/30 bg-secondary/5 rounded relative">
+                            <h3 class="font-headline font-bold text-secondary text-sm uppercase mb-2">Nota Extra nas Matérias (+ 2,0 Pontos)</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                Os líderes vão divulgar a lista de quem ajudou. Depois de um tempo para tirar dúvidas e corrigir erros, a lista vai para a secretaria. Os alunos que participaram de verdade ganharão <strong>2,0 pontos a mais</strong> na média de todas as matérias!
+                            </p>
+                            <p class="text-xs text-tertiary font-bold mt-2">
+                                ⚠️ Importante: Os professores podem retirar parte ou toda essa pontuação extra dos alunos que faltarem sem justificativa nas aulas comuns durante a semana do evento.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="font-headline font-bold text-on-surface text-sm uppercase mb-3">Pontos por Posição nas Atividades</h3>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-4">
+                                Em todas as competições (Salas Temáticas, Dança/Canto, Teatro, Feira de Ciências, Desfile e Vôlei), as turmas ganham pontos dependendo do lugar em que ficarem:
+                            </p>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-on-surface-variant border border-slate-700">
+                                    <thead class="bg-surface-bright text-on-surface font-digital">
+                                        <tr>
+                                            <th class="p-3 border border-slate-700">POSIÇÃO DA CLASSIFICAÇÃO</th>
+                                            <th class="p-3 border border-slate-700 text-center w-36">PONTUAÇÃO ATRIBUÍDA
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800 font-digital">
+                                        <tr>
+                                            <td class="p-3 border border-slate-700 text-on-surface">1º Lugar (Campeão da
+                                                Modalidade)</td>
+                                            <td class="p-3 border border-slate-700 text-center text-primary font-bold">
+                                                100 pontos</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">2º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-secondary">80 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">3º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-secondary">70 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">4º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">60 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">5º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">50 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">6º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">45 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">7º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">40 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">8º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">35 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">9º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">30 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">10º Lugar</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-400">25 pontos
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 border border-slate-700">11º Lugar (Último ranqueado)</td>
+                                            <td class="p-3 border border-slate-700 text-center text-slate-500">20 pontos
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 4: CATEGORIAS                             -->
+        <!-- ============================================== -->
+        <section id="page-categorias" class="page-section hidden flex-grow py-16 max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">Modalidades e
+                    Categorias</h1>
+            </div>
+
+            <!-- Categories Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Category 1 -->
+                <div
+                    class="bg-surface-card border border-primary/20 rounded overflow-hidden flex flex-col justify-between hover:border-primary hover:shadow-[0_0_15px_rgba(0,242,255,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-primary">meeting_room</span>
+                            <span class="font-digital text-[10px] bg-primary/20 text-primary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Salas
+                            Temáticas</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Decoração criativa da sala de aula inspirada na década sorteada. A turma deve mostrar a decoração, costumes, fatos históricos, personalidades, músicas e invenções da época.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Avaliação: Banca Técnica</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-primary hover:underline uppercase text-[10px] font-bold">Ver
+                            Critérios</a>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div
+                    class="bg-surface-card border border-secondary/20 rounded overflow-hidden flex flex-col justify-between hover:border-secondary hover:shadow-[0_0_15px_rgba(255,153,0,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-secondary">music_note</span>
+                            <span
+                                class="font-digital text-[10px] bg-secondary/20 text-secondary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Dança e Canto
+                        </h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Apresentação artística (individual ou em grupo) de uma música ou coreografia da sua década. Pode usar remixes, contanto que a música principal apareça mais. A turma do futuro pode usar Inteligência Artificial.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Tempo: 3 a 8 minutos</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-secondary hover:underline uppercase text-[10px] font-bold">Ver
+                            Critérios</a>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div
+                    class="bg-surface-card border border-primary/20 rounded overflow-hidden flex flex-col justify-between hover:border-primary hover:shadow-[0_0_15px_rgba(0,242,255,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-primary">theater_comedy</span>
+                            <span class="font-digital text-[10px] bg-primary/20 text-primary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Mostra de
+                            Teatro</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Peça teatral baseada em um livro, filme ou série marcante da década. Os personagens principais devem ser da própria turma. A peça da turma do futuro será sobre ficção científica.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Inscrições até: 11/07</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-primary hover:underline uppercase text-[10px] font-bold">Ver
+                            Critérios</a>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div
+                    class="bg-surface-card border border-secondary/20 rounded overflow-hidden flex flex-col justify-between hover:border-secondary hover:shadow-[0_0_15px_rgba(255,153,0,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-secondary">science</span>
+                            <span
+                                class="font-digital text-[10px] bg-secondary/20 text-secondary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Feira de
+                            Ciências</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Projetos científicos práticos que ajudem a resolver problemas reais da nossa comunidade (como saúde, meio ambiente ou transporte). Pode usar maquetes, experimentos, aplicativos ou protótipos.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Pronto às: 10:00 AM</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-secondary hover:underline uppercase text-[10px] font-bold">Ver
+                            Critérios</a>
+                    </div>
+                </div>
+
+                <!-- Category 5 -->
+                <div
+                    class="bg-surface-card border border-primary/20 rounded overflow-hidden flex flex-col justify-between hover:border-primary hover:shadow-[0_0_15px_rgba(0,242,255,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-primary">styler</span>
+                            <span class="font-digital text-[10px] bg-primary/20 text-primary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Desfile das
+                            Décadas</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Um desfile de moda com roupas típicas da década. Exige de 1 a 4 modelos na passarela e um narrador para explicar os estilos. A turma do futuro vai desfilar roupas tecnológicas e sustentáveis.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Tempo: 5 a 10 minutos</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-primary hover:underline uppercase text-[10px] font-bold">Ver
+                            Critérios</a>
+                    </div>
+                </div>
+
+                <!-- Category 6 -->
+                <div
+                    class="bg-surface-card border border-secondary/20 rounded overflow-hidden flex flex-col justify-between hover:border-secondary hover:shadow-[0_0_15px_rgba(255,153,0,0.15)] transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
+                            <span class="material-symbols-outlined text-3xl text-secondary">sports_volleyball</span>
+                            <span
+                                class="font-digital text-[10px] bg-secondary/20 text-secondary px-2.5 py-1 rounded">PESO:
+                                100 PTS</span>
+                        </div>
+                        <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Torneio de
+                            Vôlei</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Jogos de vôlei entre as turmas da escola. Os times devem cooperar, respeitar as regras e a decisão final do árbitro do jogo.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
+                        <span class="font-digital text-slate-400">Jogos: Segunda e Sexta</span>
+                        <a href="#/regulamento"
+                            class="font-digital text-secondary hover:underline uppercase text-[10px] font-bold">Ver
+                            Regras</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 5: CRONOGRAMA                             -->
+        <!-- ============================================== -->
+        <section id="page-cronograma" class="page-section hidden flex-grow py-16 max-w-5xl mx-auto px-4 md:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">Cronograma
+                    Geral</h1>
+            </div>
+
+            <!-- Timeline visual representation -->
+            <div class="relative border-l-2 border-primary/30 pl-6 md:pl-8 space-y-12 max-w-3xl mx-auto font-body">
+
+                <!-- Day 1 -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-primary glow-cyan flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-primary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-primary/20 text-primary font-digital text-[9px] uppercase tracking-wider rounded-bl">SEGUNDA-FEIRA
+                            – 10/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-primary uppercase mb-2">Preparação e
+                            Abertura</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>Ornamentação e Ambientação das Salas:</strong> Início oficial dos trabalhos de
+                            decoração das salas temáticas a partir do período da manhã.
+                        </p>
+                        <p class="text-xs text-tertiary mt-2">
+                            ⚠️ Não haverá atividades letivas regulares nos turnos vespertino e noturno para os
+                            estudantes se dedicarem exclusivamente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-secondary glow-orange flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-secondary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-secondary/20 text-secondary font-digital text-[9px] uppercase tracking-wider rounded-bl">TERÇA-FEIRA
+                            – 11/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-secondary uppercase mb-2">Sala Temática</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>10:00h</strong> – Salas Temáticas devem estar totalmente prontas para visitação pública.
+                        </p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed mt-2">
+                            ➡️ <strong>Até 11:50</strong> – Vistoria e atribuição de notas pela banca examinadora oficial (Jurados portando crachá).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-primary glow-cyan flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-primary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-primary/20 text-primary font-digital text-[9px] uppercase tracking-wider rounded-bl">QUARTA-FEIRA
+                            – 12/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-primary uppercase mb-2">Mostras
+                            Artísticas – Palco</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>09:00</strong> Início oficial das performances no palco principal do colégio. Apresentações artísticas de Dança e Canto das primeiras décadas sorteadas, além das encenações de Teatro (fidelidade clássica).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-secondary glow-orange flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-secondary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-secondary/20 text-secondary font-digital text-[9px] uppercase tracking-wider rounded-bl">QUINTA-FEIRA
+                            – 13/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-secondary uppercase mb-2">Feira de Ciências</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>10:00h</strong> – Stands devem estar totalmente prontos para visitação pública.
+                        </p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed mt-2">
+                            ➡️ <strong>Até 11:50</strong> – Vistoria e atribuição de notas pela banca examinadora oficial (Jurados portando crachá).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-tertiary shadow-[0_0_10px_#FF3131] flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-tertiary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-tertiary/20 text-tertiary font-digital text-[9px] uppercase tracking-wider rounded-bl">SEXTA-FEIRA
+                            – 14/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-tertiary uppercase mb-2">Grande
+                            Encerramento</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>09:00</strong> Realização do Desfile das Décadas na passarela principal.
+                        </p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed mt-2">
+                            ➡️ <strong>10:30</strong> Apuração de Notas: Abertura oficial das urnas lacradas pela Direção do colégio e compilação final da pontuação de cada turma.
+                        </p>
+                        <p class="text-xs text-primary font-bold mt-2">
+                            ➡️ <strong>11:30</strong> Anúncio da Grande Campeã da Semana de Arte 2026 vencedora do passeio cultural.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 6: GALERIA                                -->
+        <!-- ============================================== -->
+        <section id="page-galeria" class="page-section hidden flex-grow py-16 max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">Galeria do
+                    Evento</h1>
+            </div>
+
+            <!-- REGISTRO TEMPORAL 2026 (EM BREVE) -->
+            <div
+                class="border border-tertiary/30 bg-tertiary/5 p-6 rounded relative mb-12 flex flex-col md:flex-row items-center gap-6">
+                <div class="text-tertiary animate-pulse"><span
+                        class="material-symbols-outlined text-5xl">photo_camera</span></div>
+                <div>
+                    <h3 class="font-headline font-bold italic text-lg text-tertiary uppercase mb-1">Registros da Semana
+                        de Arte 2026</h3>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">
+                        A dobra temporal de 2026 ocorrerá de <strong>10 a 14 de agosto de 2026</strong>. As imagens em
+                        alta definição das salas temáticas, peças teatrais, coreografias de dança, stands de ciências e
+                        desfile serão carregadas em tempo real nesta seção assim que o portal se abrir!
+                    </p>
+                    <div
+                        class="mt-3 font-digital text-[10px] text-tertiary border border-tertiary/20 bg-black/40 px-2 py-1 inline-block uppercase tracking-wider rounded">
+                        STATUS: Portal de captura de imagens em modo de espera
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- PAGE 7: CONTATO                                -->
+        <!-- ============================================== -->
+        <section id="page-contato" class="page-section hidden flex-grow py-16 max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-1 w-12 bg-primary shadow-[0_0_10px_#00F2FF]"></div>
+                <h1 class="font-headline font-bold text-3xl md:text-4xl italic text-on-surface uppercase">Central de
+                    Contato</h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- School Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="font-headline font-black italic text-xl text-primary uppercase">Colégio Estadual
+                        Professora Maria Anita</h2>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">
+                        Dúvidas sobre os prazos de inscrição de teatro (11/07) ou dança e canto (27/07)? Entre em
+                        contato diretamente com a comissão organizadora escolar ou com a secretaria.
+                    </p>
+
+                    <div class="space-y-4 font-digital text-xs">
+                        <div class="flex items-start gap-3 p-3 bg-surface-card border border-slate-800 rounded">
+                            <span class="material-symbols-outlined text-secondary text-lg">pin_drop</span>
+                            <div>
+                                <strong class="block text-secondary uppercase mb-1">Localização Escolar</strong>
+                                <span class="text-slate-400">R. Maria Anita, S/N - Centro<br />Paraná - PR,
+                                    Brasil</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-3 bg-surface-card border border-slate-800 rounded">
+                            <span class="material-symbols-outlined text-secondary text-lg">phone</span>
+                            <div>
+                                <strong class="block text-secondary uppercase mb-1">Telefone Principal</strong>
+                                <span class="text-slate-400">(41) 3333-3333</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-3 bg-surface-card border border-slate-800 rounded">
+                            <span class="material-symbols-outlined text-secondary text-lg">mail</span>
+                            <div>
+                                <strong class="block text-secondary uppercase mb-1">E-mail de Contato</strong>
+                                <span class="text-slate-400">colegio.maria.anita@escola.pr.gov.br</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="lg:col-span-7 bg-surface-card border border-primary/20 p-6 md:p-8 rounded relative">
+                    <div class="absolute -top-1 -right-1 w-3.5 h-3.5 border-t-2 border-r-2 border-primary"></div>
+                    <div class="absolute -bottom-1 -left-1 w-3.5 h-3.5 border-b-2 border-l-2 border-primary"></div>
+
+                    <h3 class="font-headline font-bold text-on-surface text-lg uppercase mb-6">Enviar Transmissão
+                        Temporal</h3>
+
+                    <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name"
+                                    class="block font-digital text-[10px] text-slate-500 uppercase mb-1.5">Nome
+                                    Completo</label>
+                                <input type="text" id="name" required
+                                    class="w-full bg-slate-900 border border-slate-800 text-on-surface text-sm rounded p-2.5 focus:border-primary focus:ring-0 focus:outline-none transition-colors font-body"
+                                    placeholder="Ex: Marty McFly" />
+                            </div>
+                            <div>
+                                <label for="email"
+                                    class="block font-digital text-[10px] text-slate-500 uppercase mb-1.5">Endereço de
+                                    E-mail</label>
+                                <input type="email" id="email" required
+                                    class="w-full bg-slate-900 border border-slate-800 text-on-surface text-sm rounded p-2.5 focus:border-primary focus:ring-0 focus:outline-none transition-colors font-body"
+                                    placeholder="Ex: marty@future.com" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="class-year"
+                                    class="block font-digital text-[10px] text-slate-500 uppercase mb-1.5">Turma/Série
+                                    (Opcional)</label>
+                                <input type="text" id="class-year"
+                                    class="w-full bg-slate-900 border border-slate-800 text-on-surface text-sm rounded p-2.5 focus:border-primary focus:ring-0 focus:outline-none transition-colors font-body"
+                                    placeholder="Ex: 3º Ano A" />
+                            </div>
+                            <div>
+                                <label for="subject"
+                                    class="block font-digital text-[10px] text-slate-500 uppercase mb-1.5 font-bold text-secondary">Dúvida
+                                    / Assunto</label>
+                                <select id="subject"
+                                    class="w-full bg-slate-900 border border-slate-800 text-on-surface text-sm rounded p-2.5 focus:border-primary focus:ring-0 focus:outline-none transition-colors font-body">
+                                    <option value="salas">Regras de Salas Temáticas</option>
+                                    <option value="teatro">Regras de Teatro</option>
+                                    <option value="dança">Regras de Dança / Canto</option>
+                                    <option value="ciencias">Feira de Ciências</option>
+                                    <option value="desfile">Desfile de Moda</option>
+                                    <option value="outro" selected>Outros Assuntos Gerais</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message"
+                                class="block font-digital text-[10px] text-slate-500 uppercase mb-1.5">Mensagem de
+                                Transmissão</label>
+                            <textarea id="message" rows="4" required
+                                class="w-full bg-slate-900 border border-slate-800 text-on-surface text-sm rounded p-2.5 focus:border-primary focus:ring-0 focus:outline-none transition-colors font-body"
+                                placeholder="Digite sua mensagem detalhada aqui..."></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3 bg-primary text-black font-headline font-black italic uppercase text-center tracking-tight border border-primary hover:shadow-[0_0_20px_#00F2FF] hover:scale-102 transition-all duration-200">
+                            TRANSMITIR MENSAGEM
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SUCCESS MODAL POPUP -->
+            <div id="success-modal"
+                class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+                <div
+                    class="bg-surface-card border-2 border-primary p-6 md:p-8 rounded max-w-md w-full text-center relative glow-cyan">
+                    <div class="text-success mb-4 animate-bounce">
+                        <span class="material-symbols-outlined text-5xl">cloud_done</span>
+                    </div>
+                    <h3 class="font-headline font-black italic text-xl text-primary uppercase mb-2">Transmissão
+                        Concluída!</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                        Sua mensagem cruzou as linhas do tempo e foi entregue na central escolar da Semana de Arte.
+                        Retornaremos o contato em breve!
+                    </p>
+                    <button onclick="closeSuccessModal()"
+                        class="px-6 py-2 bg-primary text-black font-headline font-black italic uppercase border border-primary hover:shadow-[0_0_15px_#00F2FF] transition-all duration-200">
+                        FECHAR PORTAL
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-black/90 border-t border-primary/20 py-8 font-digital text-center text-[10px] text-slate-500 space-y-3">
+        <div class="circuit-line max-w-4xl mx-auto mb-6"></div>
+        <p class="uppercase tracking-widest text-primary">COLÉGIO ESTADUAL PROFESSORA MARIA ANITA – SEMANA DE ARTE 2026
+        </p>
+        <p class="tracking-wider">LINHA TEMPORAL PRINCIPAL: 10 A 14 DE AGOSTO DE 2026</p>
+        <p class="text-slate-600">Desenvolvido com tecnologia de capacitor de fluxo &copy; 2026. Todos os direitos
+            reservados.</p>
+    </footer>
+
+    <!-- App Scripts (SPA router, countdown & background photos) -->
+    <script>
+        // Data for the 21 background pictures
+        const galleryImages = [
+            { src: 'mosaico/Anderson-01.png', label: 'Anderson 01' },
+            { src: 'mosaico/Anderson-02.png', label: 'Anderson 02' },
+            { src: 'mosaico/Anderson-03.png', label: 'Anderson 03' },
+            { src: 'mosaico/Anderson-04.png', label: 'Anderson 04' },
+            { src: 'mosaico/Anderson-05.png', label: 'Anderson 05' },
+            { src: 'mosaico/Anderson-06.png', label: 'Anderson 06' },
+            { src: 'mosaico/debora-01.png', label: 'Débora 01' },
+            { src: 'mosaico/debora-02.png', label: 'Débora 02' },
+            { src: 'mosaico/debora-03.png', label: 'Débora 03' },
+            { src: 'mosaico/debora-04.png', label: 'Débora 04' },
+            { src: 'mosaico/debora-05.png', label: 'Débora 05' },
+            { src: 'mosaico/debora-06.png', label: 'Débora 06' },
+            { src: 'mosaico/juliete-01.png', label: 'Juliete 01' },
+            { src: 'mosaico/juliete-02.png', label: 'Juliete 02' },
+            { src: 'mosaico/juliete-03.png', label: 'Juliete 03' },
+            { src: 'mosaico/juliete-04.png', label: 'Juliete 04' },
+            { src: 'mosaico/juliete-05.png', label: 'Juliete 05' },
+            { src: 'mosaico/juliete-06.png', label: 'Juliete 06' },
+            { src: 'mosaico/renald-01.png', label: 'Renald 01' },
+            { src: 'mosaico/renald-02.png', label: 'Renald 02' },
+            { src: 'mosaico/renald-03.png', label: 'Renald 03' }
+        ];
+
+        // Populate Home Background Grid (7 columns x 3 rows = 21 tiles)
+        function populateHomeBackground() {
+            const grid = document.getElementById('home-bg-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            // Shuffle a copy of the images array using Fisher-Yates shuffle
+            const shuffledImages = [...galleryImages];
+            for (let i = shuffledImages.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledImages[i], shuffledImages[j]] = [shuffledImages[j], shuffledImages[i]];
+            }
+
+            shuffledImages.forEach((img, index) => {
+                const imgElement = document.createElement('img');
+                imgElement.src = img.src;
+                imgElement.alt = img.label;
+                // Grayscale and 50% opacity by default, full color and 90% opacity on hover
+                imgElement.className = 'w-full h-full object-cover grayscale opacity-50 hover:grayscale-0 hover:opacity-90 hover:scale-105 transition-all duration-700 ease-in-out cursor-default';
+                imgElement.loading = 'lazy';
+                grid.appendChild(imgElement);
+            });
+        }
+
+        // Contact Form Handlers
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            document.getElementById('contact-form').reset();
+        }
+
+        // Close Success Modal
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+        }
+
+        // SPA Hash-based Router
+        function handleRouting() {
+            const hash = window.location.hash || '#/';
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            let targetId = 'page-home';
+            if (hash === '#/sobre') targetId = 'page-sobre';
+            else if (hash === '#/regulamento') targetId = 'page-regulamento';
+            else if (hash === '#/categorias') targetId = 'page-categorias';
+            else if (hash === '#/cronograma') targetId = 'page-cronograma';
+            else if (hash === '#/galeria') targetId = 'page-galeria';
+            else if (hash === '#/contato') targetId = 'page-contato';
+
+            const activePage = document.getElementById(targetId);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+
+            // Sync Desktop Nav Highlight
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === hash || (hash === '#/' && href === '#/')) {
+                    link.className = 'nav-link text-primary font-bold hover:text-primary transition-colors tracking-tight glow-cyan-text';
+                } else {
+                    link.className = 'nav-link text-on-surface-variant hover:text-primary transition-colors tracking-tight';
+                }
+            });
+
+            // Sync Mobile Nav Highlight
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === hash || (hash === '#/' && href === '#/')) {
+                    link.className = 'mobile-nav-link block py-2 border-b border-surface-bright text-primary font-bold';
+                } else {
+                    link.className = 'mobile-nav-link block py-2 border-b border-surface-bright text-on-surface-variant';
+                }
+            });
+
+            // Close Mobile Dropdown if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('hashchange', handleRouting);
+        window.addEventListener('DOMContentLoaded', () => {
+            handleRouting();
+            populateHomeBackground();
+            setupCountdown();
+            setupRegulationTabs();
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Regulation Tab System
+        function setupRegulationTabs() {
+            const tabButtons = document.querySelectorAll('.reg-tab-btn');
+            const contents = document.querySelectorAll('.reg-content');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-reg-target');
+
+                    // Update tab buttons style
+                    tabButtons.forEach(b => {
+                        b.className = 'reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all';
+                    });
+                    btn.className = 'reg-tab-btn active w-full text-left py-2 px-3 bg-primary/10 border-l-4 border-primary text-primary font-digital text-xs uppercase transition-all';
+
+                    // Show target content
+                    contents.forEach(c => c.classList.add('hidden'));
+                    document.getElementById(targetId).classList.remove('hidden');
+
+                    // Scroll to top of content frame (on mobile)
+                    if (window.innerWidth < 1024) {
+                        const contentEl = document.getElementById(targetId);
+                        contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        // Dynamic Present Coordinates and DeLorean Countdown Timer
+        function setupCountdown() {
+            const months = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+            const targetDate = new Date('2026-08-10T08:00:00');
+
+            function updateClocks() {
+                const now = new Date();
+
+                // 1. Update present digital dashboard coords
+                document.getElementById('present-month').textContent = months[now.getMonth()];
+                document.getElementById('present-day').textContent = String(now.getDate()).padStart(2, '0');
+                document.getElementById('present-year').textContent = now.getFullYear();
+
+                const timeString = now.toLocaleTimeString('pt-BR');
+                document.getElementById('present-time').textContent = `TIME: ${timeString}`;
+
+                // 2. Compute countdown time difference
+                const timeDiff = targetDate - now;
+
+                if (timeDiff <= 0) {
+                    // Event started!
+                    document.getElementById('countdown-days').textContent = '00';
+                    document.getElementById('countdown-hours').textContent = '00';
+                    document.getElementById('countdown-minutes').textContent = '00';
+                    document.getElementById('countdown-seconds').textContent = '00';
+
+                    document.getElementById('countdown-label').textContent = 'PROTOCOLO EM EXECUÇÃO';
+                    document.getElementById('countdown-status').textContent = 'PORTAL ABERTO';
+                    document.getElementById('countdown-status').className = 'font-digital text-xs text-primary mt-1.5 glow-cyan-text';
+                } else {
+                    // Event is in the future
+                    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+                    document.getElementById('countdown-days').textContent = String(days).padStart(2, '0');
+                    document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
+                    document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
+
+                    document.getElementById('countdown-label').textContent = 'TEMPO ATÉ O PORTAL';
+                    document.getElementById('countdown-status').textContent = 'SALTO HISTÓRICO';
+                    document.getElementById('countdown-status').className = 'font-digital text-xs text-success mt-1.5 glow-green-text';
+                }
+            }
+
+            // Start loop
+            updateClocks();
+            setInterval(updateClocks, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEMANA DE ARTE - OS ANOS 80</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Hanken+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            background-color: #121416;
+            color: #e2e2e5;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .grid-background {
+            background-image: 
+                linear-gradient(to right, rgba(0, 219, 231, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 219, 231, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            perspective: 500px;
+        }
+
+        .temporal-glow {
+            box-shadow: 0 0 15px rgba(0, 219, 231, 0.4);
+        }
+
+        .neon-border {
+            border: 1px solid rgba(0, 219, 231, 0.5);
+            box-shadow: 0 0 10px rgba(0, 219, 231, 0.2);
+        }
+
+        .diagonal-cut {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline-anim::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 219, 231, 0.1);
+            animation: scanline 4s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#2c1600",
+                        "on-primary": "#00363a",
+                        "primary-fixed": "#74f5ff",
+                        "surface-bright": "#37393b",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb86f",
+                        "on-tertiary-fixed": "#410002",
+                        "on-secondary": "#4a2800",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-highest": "#333537",
+                        "inverse-on-surface": "#2f3133",
+                        "primary-fixed-dim": "#00dbe7",
+                        "outline": "#849495",
+                        "background": "#121416",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-tint": "#00dbe7",
+                        "secondary-container": "#fe9800",
+                        "on-surface": "#e2e2e5",
+                        "primary-container": "#00f2ff",
+                        "on-primary-container": "#006a71",
+                        "secondary-fixed": "#ffdcbd",
+                        "on-primary-fixed": "#002022",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#643900",
+                        "on-tertiary-fixed-variant": "#93000c",
+                        "secondary": "#ffc080",
+                        "inverse-surface": "#e2e2e5",
+                        "surface-container-lowest": "#0c0e10",
+                        "on-tertiary-container": "#c20014",
+                        "inverse-primary": "#00696f",
+                        "on-surface-variant": "#b9cacb",
+                        "surface": "#121416",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3a494b",
+                        "tertiary": "#fff5f4",
+                        "surface-dim": "#121416",
+                        "on-tertiary": "#690006",
+                        "on-primary-fixed-variant": "#004f54",
+                        "error": "#ffb4ab",
+                        "on-background": "#e2e2e5",
+                        "surface-variant": "#333537",
+                        "surface-container-high": "#282a2c",
+                        "primary": "#e1fdff",
+                        "surface-container": "#1e2022",
+                        "tertiary-container": "#ffd0cb",
+                        "surface-container-low": "#1a1c1e",
+                        "on-secondary-fixed-variant": "#693c00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Anybody"],
+                        "label-caps": ["Space Mono"],
+                        "digital-display": ["Space Mono"],
+                        "headline-lg": ["Anybody"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Anybody"],
+                        "headline-sm": ["Anybody"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "label-caps": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "digital-display": ["20px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.1", "fontWeight": "900"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary">
+<div class="crt-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-primary/50 shadow-[0_1px_15px_rgba(0,219,231,0.3)]">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full">
+<button class="text-primary hover:drop-shadow-[0_0_5px_rgba(0,219,231,1)] transition-all scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm tracking-tight italic text-primary">SEMANA DE ARTE</h1>
+<button class="text-primary hover:drop-shadow-[0_0_5px_rgba(0,219,231,1)] transition-all scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined">schedule</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 min-h-screen">
+<!-- Hero Section -->
+<section class="relative overflow-hidden px-margin-mobile py-12 md:px-margin-desktop">
+
+<div class="relative z-10 max-w-container-max mx-auto text-center">
+<div class="inline-block px-4 py-1 mb-4 bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps italic uppercase">
+                    Destino Temporal
+                </div>
+<h2 class="font-headline-lg-mobile md:text-headline-lg font-black italic tracking-tighter text-primary drop-shadow-[0_0_15px_rgba(0,219,231,0.8)] mb-6">
+                    OS ANOS 80
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8">
+                    A década da explosão tecnológica, cores vibrantes e a cultura do excesso. Entre no futuro que o passado imaginou.
+                </p>
+<div class="flex flex-col md:flex-row justify-center gap-4">
+<div class="flex items-center justify-center p-4 bg-surface-container border border-primary/30 rounded-lg temporal-glow">
+<span class="material-symbols-outlined text-primary mr-2" style="font-variation-settings: 'FILL' 1;">speed</span>
+<span class="font-digital-display text-digital-display text-primary">VELOCIDADE: 88 MPH</span>
+</div>
+<div class="flex items-center justify-center p-4 bg-surface-container border border-secondary/30 rounded-lg shadow-[0_0_10px_rgba(254,152,0,0.3)]">
+<span class="material-symbols-outlined text-secondary mr-2">bolt</span>
+<span class="font-digital-display text-digital-display text-secondary">POTÊNCIA: 1.21 GW</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Highlights Grid (Bento Style) -->
+<section class="px-margin-mobile md:px-margin-desktop py-12">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Music Card -->
+<div class="md:col-span-2 relative group overflow-hidden bg-surface-variant/40 border border-outline-variant rounded-xl p-8 hover:border-primary transition-all duration-500">
+<div class="absolute top-0 right-0 p-4 font-digital-display text-secondary/40 text-xs uppercase tracking-widest">Modulo_01: Audio</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 italic">SINTETIZADORES &amp; NEW WAVE</h3>
+<p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">A música dos anos 80 foi definida pelo nascimento da MTV e a revolução dos sintetizadores digitais. De Michael Jackson a Madonna, a arte sonora tornou-se inseparável da imagem visual.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary/20 text-primary px-3 py-1 text-xs font-label-caps border border-primary/50">SYNTHPOP</span>
+<span class="bg-primary/20 text-primary px-3 py-1 text-xs font-label-caps border border-primary/50">NEW ROMANTIC</span>
+<span class="bg-primary/20 text-primary px-3 py-1 text-xs font-label-caps border border-primary/50">POST-PUNK</span>
+</div>
+</div>
+<!-- Cinema Card -->
+<div class="relative bg-surface-container-high border-t-4 border-secondary p-8 rounded-xl diagonal-cut">
+<span class="material-symbols-outlined text-secondary text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">movie</span>
+<h3 class="font-headline-sm text-headline-sm text-secondary mb-2 uppercase">CINEMA BLOCKBUSTER</h3>
+<p class="font-body-md text-on-surface-variant">A era de ouro das aventuras familiares e sci-fi de efeitos práticos. O futuro era neon e naves espaciais.</p>
+</div>
+<!-- Visual Arts Card -->
+<div class="relative bg-surface-container-high p-8 rounded-xl border-l-4 border-primary shadow-[inset_0_0_20px_rgba(0,219,231,0.05)]">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">ARTES VISUAIS</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-1 bg-secondary h-full self-stretch"></div>
+<p class="text-sm italic">"Grafite ganha as galerias com Basquiat e Keith Haring."</p>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-1 bg-primary h-full self-stretch"></div>
+<p class="text-sm italic">"A estética Memphis Group redefine o design de interiores."</p>
+</div>
+</div>
+</div>
+<!-- Tech Card -->
+<div class="md:col-span-2 relative h-64 overflow-hidden rounded-xl border border-primary/20 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, low-angle shot of a classic 1980s futuristic sports car like a DeLorean driving through a neon-lit cyber-city grid. The lighting is dominated by electric cyan and magenta glows, with streaks of light trailing behind. The atmosphere is hazy with synthwave fog, reflecting the retro-futuristic technology and aesthetic of the decade." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcOvPwxo09zvQJtfTtB-S0DanDzwRagFV8Cdm9UQTwVdZD5zvxJUCtIMKE5Plrfy7lBBkVEEwDtIX3y8WswdWxydSAddyuLKTcVqRwrfkeRSZakKmN8rnuHhqKA6t2mRAOfZWCEwjitWRJW1VkNRV9-wzpvXxwivJcAzONeCini-nVKCEvKhDxUat1eLBHNovD0nsv8c7iEnQ54DW6UWmTG8b1xOrfTRDh8Iq8qDL4LrKcAFKH_iQhoU26NlSOfhTWfoqwPuAWwQJt')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">REVOLUÇÃO DIGITAL</h3>
+<p class="font-body-md text-primary-fixed-dim">O nascimento dos computadores pessoais e consoles de videogame.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Circuit Line Divider -->
+<div class="w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 my-12 relative">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-background border border-primary rotate-45 flex items-center justify-center">
+<div class="w-1 h-1 bg-primary"></div>
+</div>
+</div>
+<!-- Student Gallery -->
+<section class="px-margin-mobile md:px-margin-desktop py-12">
+<div class="max-w-container-max mx-auto">
+<div class="flex items-end justify-between mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tighter italic">TRABALHOS DOS ALUNOS</h2>
+<p class="font-label-caps text-label-caps text-secondary uppercase">Explorações Temporais: Ciclo 1980s</p>
+</div>
+<div class="hidden md:block font-digital-display text-primary/50 text-sm">TOTAL_RECORDS: 12</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Project Cards -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden group hover:border-secondary transition-colors duration-300">
+<div class="h-48 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A detailed digital artwork inspired by 1980s pixel art and arcade games. The scene features a retro gaming console with vibrant, glowing buttons against a backdrop of synthwave mountain silhouettes and a rising electric sun. The color palette is heavy on orange and purple, reflecting a student project about the history of digital gaming." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEIfFERD81eZxGJCkio1kw75_erImb5S4ImbkPYYbwvzMHVjdMI0A0Lc9IQx3FiN46xEVKoc1SszLDENoDvVlm9NbrfDtar2bq3nxRzHHiatkEYmpzPyT_cGysgxvI-VerSWz6dZhn_e241SgL4IiiBu2KI1BJEhSSwCgLjEUPmgbe0foBWmmOc8hM3ZuFw1aMWuhpvxu7FEfiuYxyCaYZmT7S7cr5gf5_k7qLGaHF-2QcdnOjxO3Nb-DxahTv-cVpDjlwfrKayEp1')"></div>
+<div class="absolute top-2 right-2 bg-secondary text-on-secondary-fixed px-2 py-1 text-[10px] font-label-caps">PIXEL_ART</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-2">ARCADE LEGACY</h4>
+<p class="text-xs text-on-surface-variant font-body-md">Por: Turma 302 - Artes Digitais</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden group hover:border-secondary transition-colors duration-300">
+<div class="h-48 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A photography project showcasing 1980s fashion and subculture. A model is dressed in a vibrant denim jacket with neon patches and oversized sunglasses, posed against a wall of vintage cathode-ray tube television sets displaying static and colorful test patterns. The lighting is harsh and stylized with a magenta filter, creating a nostalgic yet futuristic mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfE1Wa8zm_41yaFfbbO4mI7ErZj0G0G2kNwYLUzXtcMJPtNnvxUUr73EJPTylWNu6ptw1gqaCOVZETP8zmAs1kb1dv4RghTqJjppk2peIswWEGVEJQdHS87AuGYPEM6MEedEJ02WMFMQeFLQkIF3eo-Emq5-vaXJVi2tTzrNicKQCdc0ToFl6V_4K1rs39SUNwfsAGi_XiYWJHRDp7Uf18GPfKPuTiJ3cmrNa6U5pATlZP39vGEKvAZowx6joSwjFxnlrD1awzVkYy')"></div>
+<div class="absolute top-2 right-2 bg-secondary text-on-secondary-fixed px-2 py-1 text-[10px] font-label-caps">FOTOGRAFIA</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-2">NEON DREAMS</h4>
+<p class="text-xs text-on-surface-variant font-body-md">Por: Turma 201 - Audiovisual</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden group hover:border-secondary transition-colors duration-300">
+<div class="h-48 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A geometric abstract painting in the style of the Memphis Group design movement from the 1980s. The canvas is filled with squiggly lines, black-and-white grid patterns, and bold primary-colored shapes like circles and triangles. The composition is asymmetrical and energetic, reflecting a student's exploration of 80s postmodern design aesthetics." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAN4zaEQ1oD7Pxu15EzdCfAgEfs3xSkKBQbd-rzAmj06ia_hO2zy0TZsXY_Sds6pA9PQDIlFwjV_tLhiHViySliuP1amC_9PoB34tBn6rYQJajdmk6LTe-hSOtpZzQQgPG6ssgrixSAejARxvwXIEtLvZWZ-Ai1LFxIaAucKbo04T0Sg9lYQeDwwtoH5pOD4ns4YyP_XaMP4r-fUDWotkl86IKT4JSb1vFqZdE5WT8Oq-oRI3MN9HFGQpTkz4feBJnrMQBIu2rO7DC-')"></div>
+<div class="absolute top-2 right-2 bg-secondary text-on-secondary-fixed px-2 py-1 text-[10px] font-label-caps">PINTURA</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-2">RADICAL GEOMETRY</h4>
+<p class="text-xs text-on-surface-variant font-body-md">Por: Turma 103 - Artes Plásticas</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden group hover:border-secondary transition-colors duration-300">
+<div class="h-48 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic 3D render of a futuristic music studio from the 1980s. It features vintage reel-to-reel tape machines, analog synthesizers with glowing LEDs, and walls decorated with neon geometric light tubes. The atmosphere is moody and electric, emphasizing the intersection of music and emerging technology during the decade, as part of a student installation project." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnQUot98hstNeyJIx-EHH_prBWqdHWaqhZM21t6QLlJsyyhYfLBRJbIjweeN5aMnm_sr_I01hY-E-kBZN_vULvsPX6pDnJtR9ocOP5zgoNWGJwcH0_TJ9fjVx87XPOtXskIu6cn59giZG6cVMFyAQFb1rB_cDwh-6mS_IS-A2PMAXYUVPKaKHq8c8oFby8hNcC1XIb62S6NAqFVO4VWNCs48mtryyCwGkZmDP3nLEq6u0xquntyIeUZDjkTYWmNg6r0oqK9PkBsJtv')"></div>
+<div class="absolute top-2 right-2 bg-secondary text-on-secondary-fixed px-2 py-1 text-[10px] font-label-caps">CENOGRAFIA</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-2">SONIC LAB 84</h4>
+<p class="text-xs text-on-surface-variant font-body-md">Por: Turma 301 - Música</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-mobile border-t border-primary/20 bg-grid-pattern flex flex-col items-center space-y-4 mb-20">
+<h3 class="font-label-caps text-label-caps text-primary tracking-[0.2em]">SEMANA DE ARTE</h3>
+<div class="flex gap-8">
+<a class="font-digital-display text-digital-display text-outline hover:text-secondary transition-all" href="#">DASHBOARD</a>
+<a class="font-digital-display text-digital-display text-outline hover:text-secondary transition-all" href="#">CIRCUIT</a>
+<a class="font-digital-display text-digital-display text-primary underline transition-all" href="#">TEMPORAL</a>
+</div>
+<p class="font-digital-display text-digital-display text-tertiary opacity-60 text-xs mt-4">COLÉGIO MARIA ANITA 2024</p>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 pt-1 bg-surface-container-lowest/90 backdrop-blur-md border-t-2 border-secondary shadow-[0_-5px_15px_rgba(254,152,0,0.3)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-[10px] mt-1">1930s</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">theater_comedy</span>
+<span class="font-label-caps text-[10px] mt-1">1950s</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary text-on-secondary-fixed rounded-lg p-2 drop-shadow-[0_0_10px_rgba(255,192,128,0.8)] animate-pulse-slow active:scale-110" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videogame_asset</span>
+<span class="font-label-caps text-[10px] mt-1">1980s</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-label-caps text-[10px] mt-1">2000s</span>
+</a>
+</nav>
+<script>
+        // Subtle micro-interactions
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                // Play subtle sound if we had one
+            });
+        });
+
+        // Background parallax scroll effect for grid
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.body.style.backgroundPosition = `0px ${scrolled * 0.1}px`;
+        });
+    </script>
+</body></html>

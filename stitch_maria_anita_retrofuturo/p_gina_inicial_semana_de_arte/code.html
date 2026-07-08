@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEMANA DE ARTE - Colégio Maria Anita</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scanline-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 219, 237, 0.05) 50%, transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .crt-grid {
+            background-image: linear-gradient(rgba(18, 20, 22, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .circuit-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00dbe7, transparent);
+            box-shadow: 0 0 10px #00dbe7;
+        }
+        .diagonal-cut {
+            clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 219, 231, 0.8);
+        }
+        .text-glow-orange {
+            text-shadow: 0 0 10px rgba(254, 152, 0, 0.8);
+        }
+        body {
+            background-color: #121416;
+            color: #e2e2e5;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#2c1600",
+                    "on-primary": "#00363a",
+                    "primary-fixed": "#74f5ff",
+                    "surface-bright": "#37393b",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb86f",
+                    "on-tertiary-fixed": "#410002",
+                    "on-secondary": "#4a2800",
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "surface-container-highest": "#333537",
+                    "inverse-on-surface": "#2f3133",
+                    "primary-fixed-dim": "#00dbe7",
+                    "outline": "#849495",
+                    "background": "#121416",
+                    "tertiary-fixed": "#ffdad6",
+                    "surface-tint": "#00dbe7",
+                    "secondary-container": "#fe9800",
+                    "on-surface": "#e2e2e5",
+                    "primary-container": "#00f2ff",
+                    "on-primary-container": "#006a71",
+                    "secondary-fixed": "#ffdcbd",
+                    "on-primary-fixed": "#002022",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#643900",
+                    "on-tertiary-fixed-variant": "#93000c",
+                    "secondary": "#ffc080",
+                    "inverse-surface": "#e2e2e5",
+                    "surface-container-lowest": "#0c0e10",
+                    "on-tertiary-container": "#c20014",
+                    "inverse-primary": "#00696f",
+                    "on-surface-variant": "#b9cacb",
+                    "surface": "#121416",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#3a494b",
+                    "tertiary": "#fff5f4",
+                    "surface-dim": "#121416",
+                    "on-tertiary": "#690006",
+                    "on-primary-fixed-variant": "#004f54",
+                    "error": "#ffb4ab",
+                    "on-background": "#e2e2e5",
+                    "surface-variant": "#333537",
+                    "surface-container-high": "#282a2c",
+                    "primary": "#e1fdff",
+                    "surface-container": "#1e2022",
+                    "tertiary-container": "#ffd0cb",
+                    "surface-container-low": "#1a1c1e",
+                    "on-secondary-fixed-variant": "#693c00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "unit": "8px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Anybody"],
+                    "label-caps": ["Space Mono"],
+                    "digital-display": ["Space Mono"],
+                    "headline-lg": ["Anybody"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "headline-sm": ["Anybody"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-caps": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "digital-display": ["20px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.1", "fontWeight": "900"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<div class="scanline-overlay"></div>
+<div class="fixed inset-0 crt-grid z-[90] opacity-30 pointer-events-none"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-primary/50 shadow-[0_1px_15px_rgba(0,219,231,0.3)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary scale-95 active:scale-90 duration-200 cursor-pointer">settings_input_component</span>
+<img alt="Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhpT0YsBEk_ANKc55xVdHR3a3gCNByvGRfMQyfoh_z7HD5C9E1Yqdr-Bag8M2gJJweNbMfKNZ0Bx2R-q5gChfUyFieFVRB85PZADcyctRQWomXQG9VIJPETcbawCNDfbn71cZVuvG4twmU0F17wfe3Zr-xVAPqOboVRhCLj2KYk_oNarw-Lw9c4YNWYg3JZJEFTqUZo9a3MNrVirkQouP6VhaT78_a-J2tIF8sAUFJU4F4KPoVftxttvp2lXqaxN-WJKElyMS6Unvi"/>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-sm text-headline-lg-mobile md:text-headline-sm text-primary drop-shadow-[0_0_8px_rgba(0,219,231,0.8)] italic tracking-tight">SEMANA DE ARTE</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary scale-95 active:scale-90 duration-200 cursor-pointer">schedule</span>
+</div>
+</header>
+<main class="pt-16 pb-24 md:pb-32">
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50 z-10"></div>
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0QGuHHAxngxTVY-4IP1gApesDiaO9667x1RfgDQCzfbnr87i2_G0ALu019fEHp_giMKMlO0F2l_cucff9nCzZ1CLZgnVsEgrP3Xdz7-H_bGqGSHQLoQfhwNyVDkCdoi27SmfYfM0yjUJWVFSiusAPbxpJk1NySouPRxsBf40yYqPJ5UzAMVwoTJupSukOWwwysle6BzfamepmHgpJiG_TKq9-jTch0MU-yqfN-VdCKrfwrvVTZ7IeDxAW8v2M3nd3CBk-aFruU_VE')"></div>
+</div>
+<div class="relative z-20 text-center px-margin-mobile max-w-4xl">
+<div class="inline-block px-4 py-1 mb-6 border border-secondary bg-secondary/10 backdrop-blur-sm">
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Temporal Protocol: 88MPH</p>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary italic mb-6 leading-none drop-shadow-[0_0_15px_rgba(0,219,237,1)]">
+                    GRANDE SCOTT!<br/>A SEMANA DE ARTE CHEGOU
+                </h2>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant italic mb-10 max-w-2xl mx-auto">
+                    Uma viagem temporal pela arte e cultura
+                </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="px-8 py-4 bg-primary-fixed-dim text-on-primary font-bold uppercase tracking-tighter border-2 border-primary-fixed-dim hover:shadow-[0_0_25px_rgba(0,219,231,0.8)] hover:-translate-y-1 hover:-translate-x-1 transition-all duration-300">
+                        INICIAR CIRCUITO
+                    </button>
+<button class="px-8 py-4 bg-transparent text-primary font-bold uppercase tracking-tighter border-2 border-primary-fixed-dim hover:bg-primary/10 transition-all duration-300">
+                        CONHECER HISTÓRIA
+                    </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<div class="circuit-line"></div>
+<!-- Introduction -->
+<section class="py-24 px-margin-mobile max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 space-y-8">
+<div class="flex items-center gap-4">
+<div class="h-[2px] w-12 bg-secondary shadow-[0_0_10px_#fe9800]"></div>
+<span class="font-label-caps text-label-caps text-secondary uppercase">Módulo de Transmissão</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">A Dobra Temporal da Criatividade</h3>
+<div class="space-y-4 font-body-lg text-body-lg text-on-surface-variant">
+<p>
+                            Prepare seu capacitor de fluxo. Em 2024, a <span class="text-primary font-bold">Semana de Arte e Cultura do Colégio Maria Anita</span> rompe as barreiras do presente para explorar as décadas que moldaram nossa identidade visual e sonora.
+                        </p>
+<p>
+                            Mais do que uma exposição, somos um acelerador de partículas culturais. De 1930 a 2000, cada estação deste circuito representa uma frequência fundamental na evolução humana.
+                        </p>
+</div>
+<div class="p-6 border border-primary/30 bg-surface-container-low relative">
+<div class="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-primary"></div>
+<div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-right-2 border-primary"></div>
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-label-caps text-label-caps text-primary">DESTINATION TIME STATUS</span>
+</div>
+<div class="grid grid-cols-3 gap-4 font-digital-display text-digital-display text-secondary text-center">
+<div class="bg-surface-container-highest p-2 rounded">OCT 26 1985</div>
+<div class="bg-surface-container-highest p-2 rounded border border-primary shadow-[0_0_10px_rgba(0,219,237,0.3)]">SEP 16 2024</div>
+<div class="bg-surface-container-highest p-2 rounded">NOV 12 1955</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-square bg-surface-container-highest border border-outline-variant overflow-hidden relative group">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A futuristic digital clock with glowing amber vacuum tubes against a backdrop of complex circuit boards and neon cyan wires. The image has a heavy metallic texture and atmospheric smoke. 80s synthwave style with high-contrast lighting and deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX4zcCjxZ0cJN9ZWERH84SGd5S-b6AXiI3_hEC6ZuCRMUcZPI_l2Z-Zo8xYwKGfcuIOZidJm5sQimBQfg52PoyH-ryDuLmvp3YFo8xEKtEXPL7yzfq92e6EYwMs7Bl-YFXQi6zRv8z7p8fpqI5QGqdHVPTA_Zskz1qsE7kmvhEtJtkYoe_JJZHWjb-Y_QFaeB7MaUpokjsOreL8NBKGTE9gyUCYOyFTMNuUG-57dtuY5hnlkn5OoBFlpdYwgenJcgyzyHZUrrVzCiE"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<div class="absolute bottom-4 left-4 right-4 bg-background/90 p-4 border-l-4 border-primary">
+<p class="font-label-caps text-xs text-primary">PROJECT_CODE: DELOREAN_BLUEPRINT</p>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-6 -right-6 w-32 h-32 border-b-4 border-r-4 border-secondary opacity-50"></div>
+</div>
+</div>
+</section>
+<div class="circuit-line"></div>
+<!-- Interactive Timeline -->
+<section class="py-24 px-margin-mobile bg-surface-container-lowest relative">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase mb-2">Cronologia dos Sentidos</h2>
+<p class="font-label-caps text-label-caps text-primary">Selecione uma coordenada temporal</p>
+</div>
+<div class="max-w-4xl mx-auto relative">
+<!-- Vertical Line -->
+<div class="absolute left-1/2 -translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-primary via-secondary to-primary shadow-[0_0_15px_rgba(0,219,231,0.5)]"></div>
+<!-- Timeline Items -->
+<div class="space-y-32">
+<!-- 1930s -->
+<div class="relative flex items-center justify-between group">
+<div class="w-5/12 text-right pr-8 md:pr-12 group-hover:scale-105 transition-transform">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 italic">1930s</h4>
+<p class="font-label-caps text-label-caps text-secondary mb-4">The Golden Age &amp; Art Deco</p>
+<p class="text-on-surface-variant">Elegância mecânica e o nascimento da cultura de massa. Onde o rádio se tornou o pulso da sociedade.</p>
+</div>
+<div class="z-10 w-16 h-16 bg-surface-container-highest border-2 border-primary rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(0,219,231,0.6)] animate-pulse">
+<span class="material-symbols-outlined text-primary text-3xl">history_edu</span>
+</div>
+<div class="w-5/12 pl-12 hidden md:block">
+<div class="h-40 border border-outline-variant bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity" data-alt="Black and white photograph of an Art Deco skyscraper reaching into a dramatic cloudy sky, stylized with retro-futuristic cyan neon outlines. The lighting is cinematic, highlighting the geometric patterns and metallic surfaces of the 1930s architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcnprQk5ygSwlrGL2chdBryov7TXzh5lGEBn-aaXSGEx4BqYpQN9Wv6UaiEZv3xbpO7XavZmbbU5C5Uu4bZrFYfCK1UvuRosjpIoNo_EJasMKUzwLt6Oi7tsJGMGbeVqSaloPCd5aX6oPnoJZcExx1iElMV8kwfbol55FAltYnjaxZqm7_txVkSoYUYiGJ1R7Ner_dDM1Be30omtMG4FwqiC36mjH3_HlbjUlAu0MnLKMSlEmYjq8H3F_IwBj6I_8ecY_D_qVZhAH8"/>
+</div>
+</div>
+</div>
+<!-- 1950s -->
+<div class="relative flex items-center flex-row-reverse justify-between group">
+<div class="w-5/12 text-left pl-8 md:pl-12 group-hover:scale-105 transition-transform">
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-2 italic">1950s</h4>
+<p class="font-label-caps text-label-caps text-primary mb-4">Rock 'n' Roll &amp; Pop Culture</p>
+<p class="text-on-surface-variant">A rebelião juvenil encontra a estética atômica. O som das guitarras elétricas mudou o futuro para sempre.</p>
+</div>
+<div class="z-10 w-16 h-16 bg-surface-container-highest border-2 border-secondary rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(254,152,0,0.6)]">
+<span class="material-symbols-outlined text-secondary text-3xl">theater_comedy</span>
+</div>
+<div class="w-5/12 pr-12 hidden md:block">
+<div class="h-40 border border-outline-variant bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity" data-alt="A vintage 1950s jukebox glowing with vibrant orange and red neon lights in a dim, atmospheric diner setting. Chrome details reflect the colorful lights, and a hazy, nostalgic atmosphere fills the frame. High detail, retro-futuristic touch." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoe_gY_iN_dSDh3NHVNh6UDWuk8ZLaLYCSvY24WG1_isfBABeCIoskFIrFKzo-yG-FjyXSk4DcBRA7JpCbGgLgxUVA_kyES4Pg_yyM_EIVTkca_AfArPEgGFNIQvpLBY8S5dqkOMW49JWmWMkhzx1QJuPHwci9B1s4Mx334G3J45JGVniwZzhtsGGjUJmSEJ_SGJBDPFNBWd5sGlbtsOWsUWXmUUgyTZocnr1bBClGubq65q08S3-cd2N39V0zz89P_KaJLVD2US0l"/>
+</div>
+</div>
+</div>
+<!-- 1980s -->
+<div class="relative flex items-center justify-between group">
+<div class="w-5/12 text-right pr-8 md:pr-12 group-hover:scale-105 transition-transform">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 italic">1980s</h4>
+<p class="font-label-caps text-label-caps text-secondary mb-4">The Neon Era &amp; Synthwave</p>
+<p class="text-on-surface-variant">Sintetizadores, neon e o nascimento da era digital. Onde o futuro parecia um videogame de fliperama.</p>
+</div>
+<div class="z-10 w-16 h-16 bg-surface-container-highest border-2 border-primary rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(0,219,231,0.6)]">
+<span class="material-symbols-outlined text-primary text-3xl">videogame_asset</span>
+</div>
+<div class="w-5/12 pl-12 hidden md:block">
+<div class="h-40 border border-outline-variant bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity" data-alt="A classic 1980s arcade cabinet in a dark room illuminated by intense cyan and magenta neon lights. The screen shows a low-poly wireframe mountain landscape. Synthwave aesthetic, high voltage energy, smoky atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9BXCCJ0HVJ6MmRAD3gdSa5eSTjIrpb9OMmnJbkX3PvYbYF-7u8HZ-abzZ8mHYHRs1f6UFHZ0yQn5F1ckkAyLZZf9yBH1VrpzCluNC0E2GteoMbcFiwXMCxIOPYifNJhAk7RwGyF8kZ6jU_SeZhrX_AD85z8UEeVtZQa97Tj057ySNI7X45_w02Fc8EKxFspjvAMPTFJpEhGI-nugWnxBolFORXG_SYYIV9GzMpCGRrNK6FSc6_Aya9VOciwSR9y-kR7mrrU4ucUDd"/>
+</div>
+</div>
+</div>
+<!-- 2000s -->
+<div class="relative flex items-center flex-row-reverse justify-between group">
+<div class="w-5/12 text-left pl-8 md:pl-12 group-hover:scale-105 transition-transform">
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-2 italic">2000s</h4>
+<p class="font-label-caps text-label-caps text-primary mb-4">Digital Revolution</p>
+<p class="text-on-surface-variant">A internet conecta o planeta. A arte se torna global, líquida e instantânea.</p>
+</div>
+<div class="z-10 w-16 h-16 bg-surface-container-highest border-2 border-secondary rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(254,152,0,0.6)]">
+<span class="material-symbols-outlined text-secondary text-3xl">rocket_launch</span>
+</div>
+<div class="w-5/12 pr-12 hidden md:block">
+<div class="h-40 border border-outline-variant bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 hover:opacity-100 transition-opacity" data-alt="A dense network of glowing blue fiber optic cables and digital data streams flowing through a dark, abstract space. The visual style represents the rapid connectivity of the early 2000s digital boom. Sleek, high-tech, and futuristic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz5OQYEeU8ukUZqAiDiF5U0RCJF2kanQw_U6TDq9bpH6VkPjZU2YKbLVdh5zu6vICl6EDp615T-OJJKnNzmHrgCA0U9HoLeIL3zYLtBhJjhfo8rbzJL4pt8cjjA4YJBf0n8qOW9N8nJ1gwI6JdfLRZ2wPyqGGGUggFlDeiiC5lm3OraJVJKxdNVypKkFgyJGrRsLBdyAjGgeOa-Q7PzZif3Lt4fTxL0IEd7BAZ1ZX1EwidcycqG4R2P-XEXsjMwNUFWcHyWpWQtsKi"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-mobile">
+<div class="max-w-4xl mx-auto bg-surface-container p-12 border-2 border-primary shadow-[0_0_30px_rgba(0,219,231,0.2)] text-center diagonal-cut">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mb-6">Pronto para a Partida?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">
+                    O circuito da Semana de Arte já está energizado. Não perca a janela temporal.
+                </p>
+<button class="group relative inline-flex items-center justify-center px-10 py-5 font-bold uppercase tracking-widest text-on-primary bg-primary overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="relative z-10">Embarque na Máquina do Tempo</span>
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500"></div>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-mobile border-t border-primary/20 bg-grid-pattern flex flex-col items-center space-y-4 mb-20">
+<p class="font-label-caps text-label-caps text-primary">SEMANA DE ARTE</p>
+<div class="flex gap-8">
+<a class="font-digital-display text-digital-display text-outline hover:text-secondary transition-all" href="#">DASHBOARD</a>
+<a class="font-digital-display text-digital-display text-primary underline transition-all" href="#">CIRCUIT</a>
+<a class="font-digital-display text-digital-display text-outline hover:text-secondary transition-all" href="#">TEMPORAL</a>
+</div>
+<p class="font-digital-display text-digital-display text-tertiary opacity-60">COLÉGIO MARIA ANITA 2024</p>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md border-t border-secondary/40 flex justify-around items-center px-4 pb-2 pt-1 h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors animate-pulse-slow active:scale-110" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-[10px] mt-1">1930s</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors animate-pulse-slow active:scale-110" href="#">
+<span class="material-symbols-outlined">theater_comedy</span>
+<span class="font-label-caps text-[10px] mt-1">1950s</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors animate-pulse-slow active:scale-110" href="#">
+<span class="material-symbols-outlined">videogame_asset</span>
+<span class="font-label-caps text-[10px] mt-1">1980s</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary-fixed-dim transition-colors animate-pulse-slow active:scale-110" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-label-caps text-[10px] mt-1">2000s</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Parallax effect for timeline icons
+        window.addEventListener('scroll', () => {
+            const icons = document.querySelectorAll('.z-10.w-16');
+            icons.forEach(icon => {
+                const speed = 0.05;
+                const rect = icon.getBoundingClientRect();
+                const offset = rect.top * speed;
+                icon.style.transform = `translateY(${offset}px)`;
+            });
+        });
+    </script>
+</body></html>
