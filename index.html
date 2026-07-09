@@ -591,13 +591,18 @@
                     </button>
                     <button
                         class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
+                        data-reg-target="reg-baleado">
+                        6. Torneio de Baleado
+                    </button>
+                    <button
+                        class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
                         data-reg-target="reg-geral">
-                        6. Normas Gerais
+                        7. Normas Gerais
                     </button>
                     <button
                         class="reg-tab-btn w-full text-left py-2 px-3 hover:bg-surface-bright text-on-surface-variant font-digital text-xs uppercase transition-all"
                         data-reg-target="reg-pontos">
-                        7. Sistema de Pontuação
+                        8. Sistema de Pontuação
                     </button>
                 </aside>
 
@@ -1025,28 +1030,81 @@
                         </p>
                     </div>
 
-                    <!-- Section 6: Normas Gerais -->
+                    <!-- Section 6: Torneio de Baleado -->
+                    <div id="reg-baleado" class="reg-content hidden space-y-6">
+                        <h2
+                            class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
+                            6. Torneio de Baleado (Queimada)</h2>
+                        
+                        <div class="p-5 border border-primary/30 bg-primary/5 rounded relative">
+                            <h3 class="font-headline font-bold text-primary text-sm uppercase mb-2">Regras Gerais do Torneio</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                O torneio esportivo de baleado (queimada) ocorrerá com a fase classificatória antes da Semana de Arte e Cultura, e as semifinais e finais ocorrendo no primeiro dia oficial do evento.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-headline font-bold text-on-surface text-sm uppercase">Formação das Equipes</h3>
+                            <ul class="list-disc list-inside text-sm text-on-surface-variant pl-4 space-y-2">
+                                <li><strong>Tamanho do Time:</strong> Cada equipe deve ter entre <strong>8 e 12 jogadores</strong>.</li>
+                                <li><strong>Exclusividade:</strong> As turmas devem formar equipes exclusivamente com alunos da própria sala.</li>
+                                <li><strong>Cota de Gênero:</strong> É obrigatório ter no mínimo <strong>5 meninas</strong> inscritas na equipe.</li>
+                                <li><strong>Composição em Quadra:</strong> O time é composto por <strong>8 jogadores em quadra</strong> e <strong>4 reservas</strong>.</li>
+                                <li><strong>Presença Feminina Mínima:</strong> No início do jogo, devem estar em quadra pelo menos <strong>4 meninas</strong>.</li>
+                                <li><strong>Substituições:</strong> Substituições são ilimitadas, mas devem respeitar o gênero (menina por menina, menino por menino).</li>
+                                <li><strong>Substituição por Lesão:</strong> Jogadores podem ser substituídos em caso de lesão, desde que respeitadas as regras de gênero. Se não houver jogador do mesmo gênero disponível em reserva, a equipe não poderá mais realizar substituições.</li>
+                                <li><strong>Fiscalização:</strong> O time adversário tem o direito de fiscalizar e recusar-se a jogar contra equipes irregulares.</li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-headline font-bold text-on-surface text-sm uppercase">Regras das Partidas</h3>
+                            <ul class="list-disc list-inside text-sm text-on-surface-variant pl-4 space-y-2">
+                                <li><strong>Duração:</strong> As partidas da fase classificatória terão duração máxima de <strong>12 minutos</strong>. As partidas de semifinal e final terão duração de <strong>20 minutos</strong>.</li>
+                                <li><strong>Eliminação Total:</strong> A partida termina se uma equipe eliminar todos os adversários antes do tempo regulamentar.</li>
+                                <li><strong>Fim do Tempo:</strong> Se houver jogadores nos dois times ao final do tempo, vence quem tiver mais em quadra.</li>
+                                <li><strong>Empates:</strong> Empates são permitidos apenas na fase de grupos.</li>
+                                <li><strong>Prorrogação nas Finais:</strong> Em caso de empate na semifinal ou final, haverá prorrogação de <strong>5 minutos</strong>. Persistindo o empate, aplica-se a regra do <strong>"gol de ouro"</strong> (a primeira equipe a eliminar um jogador adversário vence).</li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-headline font-bold text-on-surface text-sm uppercase">Cronograma de Jogos</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-surface-bright border border-slate-800 rounded">
+                                    <h4 class="font-headline font-bold text-secondary text-xs uppercase mb-1">Fase Classificatória</h4>
+                                    <p class="text-xs text-slate-400">Dias 06 e 07 de agosto (Quinta e Sexta-feira)<br>Local: Quadra Poliesportiva do Colégio</p>
+                                </div>
+                                <div class="p-4 bg-surface-bright border border-slate-800 rounded">
+                                    <h4 class="font-headline font-bold text-primary text-xs uppercase mb-1">Finais (Semifinal e Final)</h4>
+                                    <p class="text-xs text-slate-400">Dia 10 de agosto (Segunda-feira)<br>Local: Quadra Poliesportiva do Colégio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7: Normas Gerais -->
                     <div id="reg-geral" class="reg-content hidden space-y-6">
                         <h2
                             class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
-                            6. Normas Gerais do Evento</h2>
+                            7. Normas Gerais do Evento</h2>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.1. Participação e Frequência:</strong> Para ter direito aos dois pontos o estudante deve participar ativamente de pelo menos 4 atividades. Os líderes de turma vão preencher a lista de presença diária para confirmar quem está ajudando.
+                            <strong>7.1. Participação e Frequência:</strong> Para ter direito aos dois pontos o estudante deve participar ativamente de pelo menos 4 atividades. Os líderes de turma vão preencher a lista de presença diária para confirmar quem está ajudando.
                         </p>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.2. Pontualidade:</strong> Fiquem atentos aos horários! Atrasar as atividades sem justificativa fará a turma perder pontos na competição.
+                            <strong>7.2. Pontualidade:</strong> Fiquem atentos aos horários! Atrasar as atividades sem justificativa fará a turma perder pontos na competição.
                         </p>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.3. Comportamento e Respeito:</strong> Atitudes graves (como brigas, agressões verbais, vandalismo ou desrespeito a colegas, funcionários e jurados) vão causar a <strong>desclassificação imediata do estudante ou do grupo</strong>. Isso significa perder todos os pontos e o direito a prêmios.
+                            <strong>7.3. Comportamento e Respeito:</strong> Atitudes graves (como brigas, agressões verbais, vandalismo ou desrespeito a colegas, funcionários e jurados) vão causar a <strong>desclassificação imediata do estudante ou do grupo</strong>. Isso significa perder todos os pontos e o direito a prêmios.
                         </p>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.4. Segurança e Cuidados com a Escola:</strong> Não usem materiais perigosos (que possam causar cortes, quedas, queimaduras ou problemas elétricos) sem a autorização e a presença de um orientador. Cuidem bem das salas e dos equipamentos da escola; cada turma é responsável por manter tudo inteiro.
+                            <strong>7.4. Segurança e Cuidados com a Escola:</strong> Não usem materiais perigosos (que possam causar cortes, quedas, queimaduras ou problemas elétricos) sem a autorização e a presença de um orientador. Cuidem bem das salas e dos equipamentos da escola; cada turma é responsável por manter tudo inteiro.
                         </p>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.5. Decisão dos Jurados:</strong> As notas dos jurados são definitivas e não podem ser contestadas. A classificação será feita somando todos os pontos do primeiro ao último colocado.
+                            <strong>7.5. Decisão dos Jurados:</strong> As notas dos jurados são definitivas e não podem ser contestadas. A classificação será feita somando todos os pontos do primeiro ao último colocado.
                         </p>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.6. O que acontece se empatar?</strong> Se duas ou mais turmas terminarem com a mesma pontuação, o desempate seguirá esta ordem de importância:
+                            <strong>7.6. O que acontece se empatar?</strong> Se duas ou mais turmas terminarem com a mesma pontuação, o desempate seguirá esta ordem de importância:
                         </p>
                         <ol class="list-decimal list-inside text-sm text-on-surface-variant pl-4 space-y-2">
                             <li>Quem tiver a maior nota na <strong>Sala Temática</strong>;</li>
@@ -1055,15 +1113,15 @@
                             <li>Decisão final da comissão organizadora da escola.</li>
                         </ol>
                         <p class="text-sm text-on-surface-variant leading-relaxed">
-                            <strong>6.7. Prêmio para os Campeões:</strong> A turma que conseguir a maior pontuação geral será a Grande Campeã da Semana de Arte e Cultura 2026 e ganhará um <strong>passeio cultural/recreativo totalmente pago</strong> pela escola para todos os alunos que participaram de verdade.
+                            <strong>7.7. Prêmio para os Campeões:</strong> A turma que conseguir a maior pontuação geral será a Grande Campeã da Semana de Arte e Cultura 2026 e ganhará um <strong>passeio cultural/recreativo totalmente pago</strong> pela escola para todos os alunos que participaram de verdade.
                         </p>
                     </div>
 
-                    <!-- Section 7: Sistema de Pontuacao -->
+                    <!-- Section 8: Sistema de Pontuacao -->
                     <div id="reg-pontos" class="reg-content hidden space-y-6">
                         <h2
                             class="font-headline font-black italic text-xl md:text-2xl text-primary border-b border-primary/20 pb-2 uppercase">
-                            7. Sistema de Pontuação</h2>
+                            8. Sistema de Pontuação</h2>
 
                         <div class="p-5 border border-secondary/30 bg-secondary/5 rounded relative">
                             <h3 class="font-headline font-bold text-secondary text-sm uppercase mb-2">Nota Extra nas Matérias (+ 2,0 Pontos)</h3>
@@ -1078,7 +1136,7 @@
                         <div>
                             <h3 class="font-headline font-bold text-on-surface text-sm uppercase mb-3">Pontos por Posição nas Atividades</h3>
                             <p class="text-sm text-on-surface-variant leading-relaxed mb-4">
-                                Em todas as competições (Salas Temáticas, Dança/Canto, Teatro, Feira de Ciências, Desfile e Vôlei), as turmas ganham pontos dependendo do lugar em que ficarem:
+                                Em todas as competições (Salas Temáticas, Dança/Canto, Teatro, Feira de Ciências, Desfile e Baleado), as turmas ganham pontos dependendo do lugar em que ficarem:
                             </p>
 
                             <div class="overflow-x-auto">
@@ -1298,20 +1356,20 @@
                     class="bg-surface-card border border-secondary/20 rounded overflow-hidden flex flex-col justify-between hover:border-secondary hover:shadow-[0_0_15px_rgba(255,153,0,0.15)] transition-all duration-300">
                     <div class="p-6">
                         <div class="flex border-b border-surface-bright pb-3 mb-4 items-center justify-between">
-                            <span class="material-symbols-outlined text-3xl text-secondary">sports_volleyball</span>
+                            <span class="material-symbols-outlined text-3xl text-secondary">sports_handball</span>
                             <span
                                 class="font-digital text-[10px] bg-secondary/20 text-secondary px-2.5 py-1 rounded">PESO:
                                 100 PTS</span>
                         </div>
                         <h2 class="font-headline font-black italic text-xl text-on-surface uppercase mb-3">Torneio de
-                            Vôlei</h2>
+                            Baleado</h2>
                         <p class="text-xs text-on-surface-variant leading-relaxed">
-                            Jogos de vôlei entre as turmas da escola. Os times devem cooperar, respeitar as regras e a decisão final do árbitro do jogo.
+                            Torneio esportivo de baleado (queimada) entre as turmas do colégio. Equipes mistas formadas exclusivamente por alunos da própria sala, com regras de inclusão de gênero.
                         </p>
                     </div>
                     <div
                         class="p-6 bg-slate-900/50 border-t border-surface-bright flex justify-between items-center text-xs">
-                        <span class="font-digital text-slate-400">Jogos: Segunda e Sexta</span>
+                        <span class="font-digital text-slate-400">Jogos: 06, 07 e 10/08</span>
                         <a href="#/regulamento"
                             class="font-digital text-secondary hover:underline uppercase text-[10px] font-bold">Ver
                             Regras</a>
@@ -1334,6 +1392,26 @@
             <!-- Timeline visual representation -->
             <div class="relative border-l-2 border-primary/30 pl-6 md:pl-8 space-y-12 max-w-3xl mx-auto font-body">
 
+                <!-- Fase Classificatória (Pré-Evento) -->
+                <div class="relative">
+                    <div
+                        class="absolute -left-[31px] md:-left-[39px] top-0 h-6 w-6 rounded-full bg-background border-2 border-secondary glow-orange flex items-center justify-center">
+                        <span class="h-2 w-2 rounded-full bg-secondary"></span>
+                    </div>
+                    <div class="bg-surface-card border border-slate-800 p-5 rounded relative">
+                        <span
+                            class="absolute top-0 right-0 px-2.5 py-1 bg-secondary/20 text-secondary font-digital text-[9px] uppercase tracking-wider rounded-bl">PRÉ-SEMANA
+                            – 06/08 e 07/08</span>
+                        <h3 class="font-headline font-bold italic text-lg text-secondary uppercase mb-2">Classificatórias do Baleado</h3>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            ➡️ <strong>Fase de Grupos (Quinta e Sexta-feira):</strong> Realização dos jogos classificatórios na quadra poliesportiva para definir quais equipes avançam para as semifinais.
+                        </p>
+                        <p class="text-xs text-tertiary mt-2">
+                            ⚠️ Acompanhe a escalação oficial da sua sala. Partidas com duração regulamentar de 12 minutos.
+                        </p>
+                    </div>
+                </div>
+
                 <!-- Day 1 -->
                 <div class="relative">
                     <div
@@ -1349,6 +1427,9 @@
                         <p class="text-xs text-on-surface-variant leading-relaxed">
                             ➡️ <strong>Ornamentação e Ambientação das Salas:</strong> Início oficial dos trabalhos de
                             decoração das salas temáticas a partir do período da manhã.
+                        </p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed mt-2">
+                            ➡️ <strong>Finais do Baleado (14:00h):</strong> Grandes jogos de Semifinal e Final na quadra poliesportiva. Venha torcer e acumular pontos para sua turma!
                         </p>
                         <p class="text-xs text-tertiary mt-2">
                             ⚠️ Não haverá atividades letivas regulares nos turnos vespertino e noturno para os
